@@ -1,0 +1,19 @@
+# Enable URL rewriting for SmartBiz API
+RewriteEngine On
+
+# Allow direct access to files
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route API requests to api.php
+RewriteRule ^api/(.*)$ api.php/$1 [L,QSA]
+
+# Set proper headers
+Header always set Access-Control-Allow-Origin "*"
+Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+
+# PHP settings
+php_flag display_errors On
+php_value error_log "C:/Users/K.Shalom/Documents/JAVA FILES & PROJECT/FRONTEND SAMPLE/backend/php_errors.log"

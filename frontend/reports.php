@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/notifications.css">
+  <link rel="stylesheet" href="../css/notifications.css">
   <style>
     :root {
       --sb-bg: var(--card);
@@ -1276,30 +1276,30 @@
     </div>
     <nav class="sb-nav">
       <div class="nav-lbl">Overview</div>
-      <a class="nav-a" href="admin-dashboard.html" data-tip="Dashboard"><i class="bi bi-grid-1x2-fill"></i><span
+      <a class="nav-a" href="admin-dashboard.php" data-tip="Dashboard"><i class="bi bi-grid-1x2-fill"></i><span
           class="lbl">Dashboard</span></a>
       <div class="nav-lbl">Management</div>
-      <a class="nav-a" href="products.html" data-tip="Products"><i class="bi bi-box-seam-fill"></i><span
+      <a class="nav-a" href="products.php" data-tip="Products"><i class="bi bi-box-seam-fill"></i><span
           class="lbl">Products</span><span class="nbadge">12</span></a>
-      <a class="nav-a" href="services.html" data-tip="Services"><i class="bi bi-wrench-adjustable-circle-fill"></i><span
+      <a class="nav-a" href="services.php" data-tip="Services"><i class="bi bi-wrench-adjustable-circle-fill"></i><span
           class="lbl">Services</span></a>
-      <a class="nav-a" href="users.html" data-tip="Users"><i class="bi bi-people-fill"></i><span
+      <a class="nav-a" href="users.php" data-tip="Users"><i class="bi bi-people-fill"></i><span
           class="lbl">Users</span></a>
-      <a class="nav-a" href="clients.html" data-tip="Clients"><i class="bi bi-person-lines-fill"></i><span
+      <a class="nav-a" href="clients.php" data-tip="Clients"><i class="bi bi-person-lines-fill"></i><span
           class="lbl">Clients</span></a>
       <div class="nav-lbl">Finance</div>
-      <a class="nav-a" href="sales.html" data-tip="Sales"><i class="bi bi-cart-fill"></i><span
+      <a class="nav-a" href="sales.php" data-tip="Sales"><i class="bi bi-cart-fill"></i><span
           class="lbl">Sales</span></a>
-      <a class="nav-a" href="expenses.html" data-tip="Expenses"><i class="bi bi-wallet2"></i><span
+      <a class="nav-a" href="expenses.php" data-tip="Expenses"><i class="bi bi-wallet2"></i><span
           class="lbl">Expenses</span></a>
-      <a class="nav-a" href="profit-loss.html" data-tip="Profit & Loss"><i class="bi bi-graph-up-arrow"></i><span
+      <a class="nav-a" href="profit-loss.php" data-tip="Profit & Loss"><i class="bi bi-graph-up-arrow"></i><span
           class="lbl">Profit & Loss</span></a>
       <div class="nav-lbl">Reports</div>
-      <a class="nav-a active" href="reports.html" data-tip="Reports"><i
+      <a class="nav-a active" href="reports.php" data-tip="Reports"><i
           class="bi bi-file-earmark-bar-graph-fill"></i><span class="lbl">Reports</span></a>
     </nav>
     <div class="sb-footer">
-      <a href="index.html" class="user-row">
+      <a href="logout.php" class="user-row">
         <div class="avatar">SK</div>
         <div class="user-inf">
           <div class="u-name">Shalom K.</div>
@@ -1342,7 +1342,7 @@
             </div>
           </div>
         </div>
-        <a href="settings.html" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
+        <a href="settings.php" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
         <div class="icon-btn" onclick="toggleTheme()" title="Toggle Theme"><i class="bi bi-moon-stars"
             id="themeIcon"></i></div>
       </div>
@@ -1455,8 +1455,57 @@
     </div>
   </div>
 
-  <script src="js/notifications.js"></script>
+  <script src="../js/notifications.js"></script>
   <script>
+    // API endpoint for fetching reports data
+    const API_BASE = '../backend/api.php';
+    
+    // Current data state
+    let reportsData = {
+      reports: [],
+      filters: {
+        type: 'all',
+        period: 'all',
+        format: 'all'
+      }
+    };
+    
+    let selectedType = 'Sales';
+    
+    // Fetch reports from database
+    async function fetchReports(filterType = 'all', filterPeriod = 'all', filterFormat = 'all') {
+      try {
+        const params = new URLSearchParams({
+          filter_type: filterType,
+          filter_period: filterPeriod,
+          filter_format: filterFormat
+        });
+        
+        const response = await fetch(`${API_BASE}/reports_list?${params}`);
+        const result = await response.json();
+        
+        if (result.success) {
+          reportsData = result;
+          renderReports(result.reports);
+        } else {
+          console.error('Failed to fetch reports:', result.message);
+          // Fallback to static data if API fails
+          useStaticReports();
+        }
+      } catch (error) {
+        console.error('Error fetching reports:', error);
+        // Fallback to static data if API fails
+        useStaticReports();
+      }
+    }
+    
+    // Show empty state when no reports available
+    function useStaticReports() {
+      reportsData.reports = [];
+      renderReports([]);
+    }
+    
+    // Theme toggle
     function toggleTheme() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const newTheme = isDark ? 'light' : 'dark';
@@ -1465,91 +1514,104 @@
       const icon = document.getElementById('themeIcon');
       if (icon) icon.className = isDark ? 'bi bi-moon-stars' : 'bi bi-sun-fill';
     }
-    window.addEventListener('DOMContentLoaded', () => {
-      const t = localStorage.getItem('theme_pref');
-      if (t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        const icon = document.getElementById('themeIcon');
-        if (icon) icon.className = 'bi bi-sun-fill';
-      }
-    });
-    let selectedType = 'Sales';
-    let reports = [
-      { id: 1, name: 'Monthly Sales Report — February 2026', type: 'Sales', period: 'Monthly', date: '2026-02-23 09:14', format: 'PDF', by: 'Shalom K.', size: '142 KB' },
-      { id: 2, name: 'Monthly Expense Report — February 2026', type: 'Expense', period: 'Monthly', date: '2026-02-23 09:15', format: 'PDF', by: 'Shalom K.', size: '98 KB' },
-      { id: 3, name: 'Profit & Loss — February 2026', type: 'Profit & Loss', period: 'Monthly', date: '2026-02-22 16:30', format: 'PDF', by: 'Shalom K.', size: '210 KB' },
-      { id: 4, name: 'Weekly Sales Report — Week 7, 2026', type: 'Sales', period: 'Weekly', date: '2026-02-21 08:00', format: 'Excel', by: 'Alice M.', size: '88 KB' },
-      { id: 5, name: 'Monthly Sales Report — January 2026', type: 'Sales', period: 'Monthly', date: '2026-01-31 17:45', format: 'PDF', by: 'Shalom K.', size: '138 KB' },
-      { id: 6, name: 'Quarterly P&L Report — Q4 2025', type: 'Profit & Loss', period: 'Quarterly', date: '2025-12-31 18:00', format: 'PDF', by: 'Shalom K.', size: '320 KB' },
-    ];
-
-    const typeColors = {
-      'Sales': { bg: 'var(--green-l)', color: 'var(--green-d)' },
-      'Expense': { bg: 'var(--red-l)', color: 'var(--red)' },
-      'Profit & Loss': { bg: 'var(--blue-l)', color: '#1d4ed8' },
-    };
-
+    
+    // Report type selection
     function selectType(card, type) {
       document.querySelectorAll('.report-type-card').forEach(c => c.classList.remove('selected'));
       card.classList.add('selected');
       selectedType = type;
     }
-
+    
+    // Format RWF currency
     function fmtRWF(n) { return 'RWF ' + Number(n).toLocaleString(); }
-
+    
+    // Render reports list
     function renderReports(data) {
       const list = document.getElementById('reportsList');
+      if (!data || data.length === 0) {
+        list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted);">No reports found. Generate your first report above.</div>';
+        return;
+      }
+      
       list.innerHTML = data.map((r, i) => {
-        const isPDF = r.format === 'PDF';
-        const tc = typeColors[r.type] || typeColors['Sales'];
+        const isPDF = r.file_type === 'PDF';
         return `<div class="report-row" style="animation-delay:${i * .05}s">
-        <div class="report-file-icon ${isPDF ? 'rfi-pdf' : 'rfi-xls'}">
+        <div class="report-file-icon ${r.icon_class || (isPDF ? 'rfi-pdf' : 'rfi-xls')}">
           <i class="bi bi-file-earmark-${isPDF ? 'pdf' : 'spreadsheet'}-fill"></i>
         </div>
         <div class="report-info">
-          <div class="report-name">${r.name}</div>
+          <div class="report-name">${r.report_type.charAt(0).toUpperCase() + r.report_type.slice(1).replace('_', ' ')} Report — ${r.formatted_date}</div>
           <div class="report-meta">
-            <span><i class="bi bi-tag"></i> <span class="badge" style="background:${tc.bg};color:${tc.color};padding:2px 7px;">${r.type}</span></span>
-            <span><i class="bi bi-calendar3"></i> ${r.date}</span>
-            <span><i class="bi bi-person"></i> ${r.by}</span>
-            <span><i class="bi bi-file-earmark"></i> ${r.format} · ${r.size}</span>
+            <span><i class="bi bi-tag"></i> <span class="badge ${r.badge_class || 'b-g'}">${r.category_name}</span></span>
+            <span><i class="bi bi-calendar3"></i> ${r.formatted_date}</span>
+            <span><i class="bi bi-person"></i> ${r.author}</span>
+            <span><i class="bi bi-file-earmark"></i> ${r.file_type} · ${r.formatted_size}</span>
           </div>
         </div>
         <div class="report-actions">
-          <button class="btn btn-sm btn-ghost" onclick="previewReport(${r.id})"><i class="bi bi-eye"></i> Preview</button>
-          <button class="btn btn-sm btn-dl"><i class="bi bi-download"></i></button>
-          <button class="btn btn-sm btn-del" onclick="deleteReport(${r.id})"><i class="bi bi-trash3"></i></button>
+          <button class="btn btn-sm btn-ghost" onclick="previewReport(${r.report_id})"><i class="bi bi-eye"></i> Preview</button>
+          <button class="btn btn-sm btn-dl" onclick="downloadReport(${r.report_id}, '${r.file_path}')"><i class="bi bi-download"></i></button>
+          <button class="btn btn-sm btn-del" onclick="deleteReport(${r.report_id})"><i class="bi bi-trash3"></i></button>
         </div>
       </div>`;
       }).join('');
     }
-
-    function generateReport() {
+    
+    // Generate new report
+    async function generateReport() {
       const prog = document.getElementById('genProgress');
       prog.classList.add('show');
-      setTimeout(() => {
-        prog.classList.remove('show');
-        const period = document.getElementById('repPeriod').value;
+      
+      try {
+        const period = document.getElementById('repPeriod').value.toLowerCase();
         const month = document.getElementById('repMonth').value || '2026-02';
-        const format = document.getElementById('repFormat').value;
-        const newR = {
-          id: Date.now(),
-          name: `${period} ${selectedType} Report — ${month}`,
-          type: selectedType,
-          period,
-          date: new Date().toISOString().slice(0, 16).replace('T', ' '),
-          format: format.includes('Excel') ? 'Excel' : format.includes('CSV') ? 'CSV' : 'PDF',
-          by: 'Shalom K.',
-          size: Math.floor(Math.random() * 200 + 80) + ' KB',
+        const format = document.getElementById('repFormat').value.toLowerCase();
+        
+        const reportTypeMap = {
+          'Sales': 'sales',
+          'Expense': 'expenses',
+          'Profit & Loss': 'profit_loss'
         };
-        reports.unshift(newR);
-        renderReports(reports);
-      }, 1800);
+        
+        const formData = new FormData();
+        formData.append('report_type', reportTypeMap[selectedType]);
+        formData.append('period', period);
+        formData.append('format', format);
+        
+        const response = await fetch(`${API_BASE}/reports_list`, {
+          method: 'POST',
+          body: formData
+        });
+        
+        const result = await response.json();
+        
+        setTimeout(() => {
+          prog.classList.remove('show');
+          
+          if (result.success) {
+            // Refresh reports list
+            fetchReports(reportsData.filters.type, reportsData.filters.period, reportsData.filters.format);
+            alert('Report generated successfully!');
+          } else {
+            alert('Failed to generate report: ' + result.message);
+          }
+        }, 1000);
+        
+      } catch (error) {
+        console.error('Error generating report:', error);
+        setTimeout(() => {
+          prog.classList.remove('show');
+          alert('Error generating report. Please try again.');
+        }, 1000);
+      }
     }
-
+    
+    // Preview report
     function previewReport(id) {
-      const r = reports.find(x => x.id === id);
-      document.getElementById('prevTitle').textContent = r.name;
+      const report = reportsData.reports.find(r => r.report_id === id);
+      if (!report) return;
+      
+      document.getElementById('prevTitle').textContent = `${report.category_name} Report — ${report.formatted_date}`;
       document.getElementById('prevBody').innerHTML = `
       <div class="prev-header">
         <div>
@@ -1557,9 +1619,9 @@
           <div style="font-size:12px;color:var(--muted);margin-top:3px;">Karongi, Western Province, Rwanda</div>
         </div>
         <div class="prev-title-block">
-          <div class="prev-title">${r.type.toUpperCase()} REPORT</div>
-          <div class="prev-period">Period: ${r.period} · Generated: ${r.date}</div>
-          <div style="margin-top:6px;">Generated by: <strong>${r.by}</strong></div>
+          <div class="prev-title">${report.category_name.toUpperCase()} REPORT</div>
+          <div class="prev-period">Generated: ${report.formatted_date}</div>
+          <div style="margin-top:6px;">Generated by: <strong>${report.author}</strong></div>
         </div>
       </div>
       <div class="prev-kpis">
@@ -1591,23 +1653,59 @@
       </div>`;
       document.getElementById('previewModal').classList.add('open');
     }
-
-    function closePreview() { document.getElementById('previewModal').classList.remove('open'); }
-
-    function deleteReport(id) {
-      if (confirm('Delete this report?')) {
-        reports = reports.filter(x => x.id !== id);
-        renderReports(reports);
+    
+    // Download report
+    function downloadReport(id, filePath) {
+      // Create a temporary link to download the file
+      const link = document.createElement('a');
+      link.href = `../backend/${filePath}`;
+      link.download = filePath.split('/').pop();
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+    
+    // Delete report
+    async function deleteReport(id) {
+      if (!confirm('Delete this report? This action cannot be undone.')) return;
+      
+      try {
+        const response = await fetch(`${API_BASE}/reports_list`, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ report_id: id })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          // Refresh reports list
+          fetchReports(reportsData.filters.type, reportsData.filters.period, reportsData.filters.format);
+        } else {
+          alert('Failed to delete report: ' + result.message);
+        }
+      } catch (error) {
+        console.error('Error deleting report:', error);
+        alert('Error deleting report. Please try again.');
       }
     }
-
+    
+    // Close preview modal
+    function closePreview() { 
+      document.getElementById('previewModal').classList.remove('open'); 
+    }
+    
+    // Mobile menu toggle
     function toggleMobileMenu() {
       const sb = document.getElementById('sidebar');
       const backdrop = document.getElementById('sbBackdrop');
       sb.classList.toggle('mob-open');
       backdrop.classList.toggle('show');
     }
-
+    
+    // Initialize
     window.addEventListener('DOMContentLoaded', () => {
       // Restore theme
       const t = localStorage.getItem('theme_pref');
@@ -1616,12 +1714,14 @@
         const icon = document.getElementById('themeIcon');
         if (icon) icon.className = 'bi bi-sun-fill';
       }
-
+      
       if (localStorage.getItem('sb_col') === '1') {
         document.getElementById('sidebar').classList.add('col');
         document.body.classList.add('col-mode');
       }
-      renderReports(reports);
+      
+      // Fetch reports from database
+      fetchReports();
     });
   </script>
 </body>

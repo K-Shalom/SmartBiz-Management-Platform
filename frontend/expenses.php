@@ -1,4 +1,8 @@
-﻿<!DOCTYPE html>
+<?php
+require_once '../backend/session.php';
+checkSession(); // Default check (logged in)
+?>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -10,7 +14,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
-  <link href="css/notifications.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/notifications.css">
   <style>
     :root {
       --sb-bg: var(--card);
@@ -1577,58 +1581,53 @@
 
 <body>
 
-  <!-- â•â• SIDEBAR â•â• -->
+  <!-- ══ SIDEBAR ══ -->
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
       <div class="logo-mark">SB</div>
       <div class="brand-txt">
         <div class="brand-name">Smart<span>Biz</span></div>
-        <div class="brand-sub">Cashier Portal</div>
+        <div class="brand-sub">Management Platform</div>
       </div>
-      <div class="sb-toggle" onclick="toggleSidebar()">
-        <i class="bi bi-chevron-left"></i>
-      </div>
+      <div class="sb-toggle" onclick="toggleSidebar()"><i class="bi bi-chevron-left"></i></div>
     </div>
-
     <nav class="sb-nav">
-      <div class="role-banner">
-        <i class="bi bi-person-badge-fill"></i>
-        <span>Cashier Access</span>
-      </div>
-
-      <div class="nav-lbl">My Workspace</div>
-      <a class="nav-a" href="cashier-dashboard.html" data-tip="Dashboard">
-        <i class="bi bi-grid-1x2-fill"></i><span class="lbl">Dashboard</span>
-      </a>
-      <a class="nav-a" href="cashier-dashboard.html" data-tip="Record Sale">
-        <i class="bi bi-cart-plus-fill"></i><span class="lbl">Record Sale</span>
-      </a>
-      <a class="nav-a" href="cashier-sales.html" data-tip="My Sales">
-        <i class="bi bi-receipt"></i><span class="lbl">My Sales</span>
-      </a>
-
-      <div class="nav-lbl">View Only</div>
-      <a class="nav-a" href="cashier-products.html" data-tip="Products">
-        <i class="bi bi-box-seam"></i><span class="lbl">View Products</span>
-      </a>
-      <a class="nav-a active" href="cashier-expenses.html" data-tip="Expenses">
-        <i class="bi bi-wallet2"></i><span class="lbl">Record Expense</span>
-      </a>
+      <div class="nav-lbl">Overview</div>
+      <a class="nav-a" href="admin-dashboard.php" data-tip="Dashboard"><i class="bi bi-grid-1x2-fill"></i><span
+          class="lbl">Dashboard</span></a>
+      <div class="nav-lbl">Management</div>
+      <a class="nav-a" href="products.php" data-tip="Products"><i class="bi bi-box-seam-fill"></i><span
+          class="lbl">Products</span><span class="nbadge">12</span></a>
+      <a class="nav-a" href="services.php" data-tip="Services"><i class="bi bi-wrench-adjustable-circle-fill"></i><span
+          class="lbl">Services</span></a>
+      <a class="nav-a" href="users.php" data-tip="Users"><i class="bi bi-people-fill"></i><span
+          class="lbl">Users</span></a>
+      <a class="nav-a" href="clients.php" data-tip="Clients"><i class="bi bi-person-lines-fill"></i><span
+          class="lbl">Clients</span></a>
+      <div class="nav-lbl">Finance</div>
+      <a class="nav-a" href="sales.php" data-tip="Sales"><i class="bi bi-cart-fill"></i><span
+          class="lbl">Sales</span></a>
+      <a class="nav-a active" href="expenses.php" data-tip="Expenses"><i class="bi bi-wallet2"></i><span
+          class="lbl">Expenses</span></a>
+      <a class="nav-a" href="profit-loss.php" data-tip="Profit & Loss"><i class="bi bi-graph-up-arrow"></i><span
+          class="lbl">Profit & Loss</span></a>
+      <div class="nav-lbl">Reports</div>
+      <a class="nav-a" href="reports.php" data-tip="Reports"><i class="bi bi-file-earmark-bar-graph-fill"></i><span
+          class="lbl">Reports</span></a>
     </nav>
-
     <div class="sb-footer">
-      <a href="index.html" class="user-row">
-        <div class="avatar">AM</div>
+      <a href="logout.php" class="user-row">
+        <div class="avatar"><?php echo strtoupper(substr($_SESSION['username'], 0, 2)); ?></div>
         <div class="user-inf">
-          <div class="u-name">Alice Mukamana</div>
-          <div class="u-role">Cashier</div>
+          <div class="u-name"><?php echo htmlspecialchars($_SESSION['username']); ?></div>
+          <div class="u-role"><?php echo htmlspecialchars($_SESSION['role']); ?></div>
         </div>
-        <i class="bi bi-box-arrow-right u-logout"></i>
+        <i class="bi bi-box-arrow-right u-out"></i>
       </a>
     </div>
   </aside>
 
-  <!-- â•â• MAIN â•â• -->
+  <!-- ══ MAIN ══ -->
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileMenu()"></div>
   <div class="main" id="mainWrap">
     <div class="topbar">
@@ -1660,7 +1659,7 @@
             </div>
           </div>
         </div>
-        <a href="cashier-settings.html" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
+        <a href="settings.php" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
         <div class="icon-btn" onclick="toggleTheme()" title="Toggle Theme"><i class="bi bi-moon-stars"
             id="themeIcon"></i></div>
       </div>
@@ -1677,7 +1676,7 @@
 
       <div class="exp-grid">
 
-        <!-- â”€â”€ LEFT: Add Form â”€â”€ -->
+        <!-- ── LEFT: Add Form ── -->
         <div class="form-card">
           <div class="form-card-head">
             <h3><i class="bi bi-plus-circle-fill" style="color:var(--red);margin-right:6px;"></i>Record Expense</h3>
@@ -1726,32 +1725,32 @@
           </div>
         </div>
 
-        <!-- â”€â”€ RIGHT: Stats + Table â”€â”€ -->
+        <!-- ── RIGHT: Stats + Table ── -->
         <div class="right-col">
 
           <!-- Stats -->
           <div class="stat-strip">
             <div class="ss ss-r" style="animation-delay:.05s">
               <div class="ss-top">
-                <div class="ss-icon si-r"><i class="bi bi-wallet2"></i></div><span class="trend t-dn"><i
-                    class="bi bi-arrow-up"></i>8%</span>
+                <div class="ss-icon si-r"><i class="bi bi-wallet2"></i></div><span class="trend t-dn" id="expTrend"><i
+                    class="bi bi-arrow-up"></i>0%</span>
               </div>
-              <div class="ss-val">RWF 380,000</div>
-              <div class="ss-lbl">Total — Feb 2026</div>
+              <div class="ss-val" id="statTotalExp">RWF 0</div>
+              <div class="ss-lbl">Total Expenses</div>
             </div>
             <div class="ss ss-a" style="animation-delay:.1s">
               <div class="ss-top">
-                <div class="ss-icon si-a"><i class="bi bi-receipt-cutoff"></i></div><span class="trend t-dn">14
+                <div class="ss-icon si-a"><i class="bi bi-receipt-cutoff"></i></div><span class="trend t-dn" id="expEntries">0
                   entries</span>
               </div>
-              <div class="ss-val">14</div>
+              <div class="ss-val" id="statCount">0</div>
               <div class="ss-lbl">Expense Records</div>
             </div>
             <div class="ss ss-g" style="animation-delay:.15s">
               <div class="ss-top">
                 <div class="ss-icon si-g"><i class="bi bi-calculator"></i></div><span>—</span>
               </div>
-              <div class="ss-val">RWF 27,143</div>
+              <div class="ss-val" id="statAvg">RWF 0</div>
               <div class="ss-lbl">Average per Entry</div>
             </div>
           </div>
@@ -1854,6 +1853,7 @@
     </div>
   </div>
 
+  <script src="../js/notifications.js"></script>
   <script>
     function toggleTheme() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -1871,23 +1871,6 @@
         if (icon) icon.className = 'bi bi-sun-fill';
       }
     });
-    let expenses = [
-      { id: 1, name: 'Electricity Bill', cat: 'Utilities', amount: 18000, date: '2026-02-20', note: 'Monthly MTN bill', by: 'Shalom K.' },
-      { id: 2, name: 'Shop Rent', cat: 'Rent', amount: 120000, date: '2026-02-01', note: 'February rent payment', by: 'Shalom K.' },
-      { id: 3, name: 'Printer Paper (5 reams)', cat: 'Supplies', amount: 7500, date: '2026-02-15', note: 'Office stationery', by: 'Alice M.' },
-      { id: 4, name: 'Internet (VATEL)', cat: 'Utilities', amount: 25000, date: '2026-02-01', note: 'Monthly fibre plan', by: 'Shalom K.' },
-      { id: 5, name: 'Staff Salary', cat: 'Salary', amount: 80000, date: '2026-02-28', note: 'Alice February salary', by: 'Shalom K.' },
-      { id: 6, name: 'Water Bill', cat: 'Utilities', amount: 4500, date: '2026-02-18', note: 'WASAC monthly bill', by: 'Shalom K.' },
-      { id: 7, name: 'Delivery Fuel', cat: 'Transport', amount: 15000, date: '2026-02-10', note: 'Supplier pickup Kigali', by: 'Alice M.' },
-      { id: 8, name: 'Cleaning Supplies', cat: 'Supplies', amount: 6000, date: '2026-02-12', note: 'Soap, mop, gloves', by: 'Alice M.' },
-      { id: 9, name: 'Generator Fuel', cat: 'Utilities', amount: 12000, date: '2026-02-16', note: 'Power backup 20L', by: 'Shalom K.' },
-      { id: 10, name: 'Bank Charges', cat: 'Other', amount: 3500, date: '2026-02-05', note: 'Monthly bank fees', by: 'Shalom K.' },
-      { id: 11, name: 'Office Chair (repair)', cat: 'Supplies', amount: 5000, date: '2026-02-08', note: 'Welding + cushion', by: 'Alice M.' },
-      { id: 12, name: 'Transport to Kigali', cat: 'Transport', amount: 8000, date: '2026-02-14', note: 'Stock purchase trip', by: 'Shalom K.' },
-      { id: 13, name: 'Phone Credit', cat: 'Utilities', amount: 5000, date: '2026-02-19', note: 'Business calls', by: 'Shalom K.' },
-      { id: 14, name: 'Miscellaneous', cat: 'Other', amount: 5500, date: '2026-02-22', note: 'Misc small expenses', by: 'Alice M.' },
-    ];
-
     const catColors = {
       Utilities: { bg: 'var(--amber-l)', color: 'var(--amber)', icon: 'bi-lightning-fill' },
       Rent: { bg: 'var(--purple-l)', color: 'var(--purple)', icon: 'bi-building' },
@@ -1897,12 +1880,40 @@
       Other: { bg: '#f3f4f6', color: '#6b7280', icon: 'bi-three-dots' },
     };
 
-    const fmtRWF = n => 'RWF ' + Number(n).toLocaleString();
-    let editId = null, deleteId = null;
+    /* ── Data ── */
+    let allExpenses = [];
+    let expenses = [];
+    let deleteId = null;
+    let editId = null;
+
+    function fmtRWF(n) { return 'RWF ' + Number(n).toLocaleString(); }
 
     function catBadge(c) {
       const s = catColors[c] || catColors.Other;
-      return `<span class="badge" style="background:${s.bg};color:${s.color};"><i class="bi ${s.icon}"></i> ${c}</span>`;
+      return `<span class="badge" style="background:${s.bg};color:${s.color};;"><i class="bi ${s.icon}"></i> ${c}</span>`;
+    }
+
+    async function loadExpenses() {
+      try {
+        const res = await fetch('../backend/expense_actions.php');
+        const data = await res.json();
+        if (data.success) {
+          allExpenses = data.expenses;
+          // Update stats
+          const total = allExpenses.reduce((acc, e) => acc + Number(e.amount), 0);
+          document.getElementById('statTotalExp').textContent = fmtRWF(total);
+          document.getElementById('statCount').textContent = allExpenses.length;
+          document.getElementById('statAvg').textContent = fmtRWF(allExpenses.length ? Math.round(total / allExpenses.length) : 0);
+          document.getElementById('expEntries').textContent = allExpenses.length + ' entries';
+          document.getElementById('expCount').textContent = allExpenses.length + ' records';
+          
+          expenses = allExpenses;
+          renderExpenses(expenses);
+          renderCatBreakdown();
+        }
+      } catch (err) {
+        console.error('Error loading expenses:', err);
+      }
     }
 
     function renderExpenses(data) {
@@ -1914,14 +1925,14 @@
       tbody.innerHTML = data.map((e, i) => `
       <tr>
         <td style="color:var(--muted);font-size:12px;">${String(i + 1).padStart(2, '0')}</td>
-        <td><div style="font-weight:600;">${e.name}</div>${e.note ? `<div style="font-size:11.5px;color:var(--muted);">${e.note}</div>` : ''}</td>
-        <td>${catBadge(e.cat)}</td>
+        <td><div style="font-weight:600;">${e.expense_name}</div></td>
+        <td>${catBadge(e.category)}</td>
         <td style="font-family:'Syne',sans-serif;font-weight:700;color:var(--red);">${fmtRWF(e.amount)}</td>
-        <td style="font-size:12.5px;color:var(--muted);">${e.date}</td>
-        <td style="font-size:12.5px;">${e.by}</td>
+        <td style="font-size:12.5px;color:var(--muted);">${e.expense_date}</td>
+        <td style="font-size:12.5px;">${e.recorder || 'Unknown'}</td>
         <td><div style="display:flex;gap:6px;">
-          <button class="btn btn-sm btn-edit" onclick="openEdit(${e.id})"><i class="bi bi-pencil"></i></button>
-          <button class="btn btn-sm btn-del" onclick="openConfirm(${e.id})"><i class="bi bi-trash3"></i></button>
+          <button class="btn btn-sm btn-edit" onclick="openEdit(${e.expense_id})"><i class="bi bi-pencil"></i></button>
+          <button class="btn btn-sm btn-del" onclick="openConfirm(${e.expense_id})"><i class="bi bi-trash3"></i></button>
         </div></td>
       </tr>`).join('');
       document.getElementById('expCount').textContent = `${data.length} record${data.length !== 1 ? 's' : ''}`;
@@ -1929,7 +1940,7 @@
 
     function renderCatBreakdown() {
       const totals = {};
-      expenses.forEach(e => totals[e.cat] = (totals[e.cat] || 0) + e.amount);
+      allExpenses.forEach(e => totals[e.category] = (totals[e.category] || 0) + parseFloat(e.amount));
       const grand = Object.values(totals).reduce((a, b) => a + b, 0);
       const sorted = Object.entries(totals).sort((a, b) => b[1] - a[1]);
       document.getElementById('catBreakdown').innerHTML = sorted.map(([cat, amt]) => {
@@ -1948,56 +1959,102 @@
     function filterExp() {
       const q = document.querySelector('.srch').value.toLowerCase();
       const c = document.getElementById('catFilter').value;
-      renderExpenses(expenses.filter(e =>
-        (e.name.toLowerCase().includes(q) || e.note.toLowerCase().includes(q)) &&
-        (!c || e.cat === c)
-      ));
+      expenses = allExpenses.filter(e =>
+        (e.expense_name.toLowerCase().includes(q)) &&
+        (!c || e.category === c)
+      );
+      renderExpenses(expenses);
     }
 
-    function addExpense() {
+    async function addExpense() {
       const name = document.getElementById('expName').value.trim();
-      const amount = parseInt(document.getElementById('expAmount').value) || 0;
+      const amount = document.getElementById('expAmount').value;
       const cat = document.querySelector('input[name="cat"]:checked')?.value || 'Other';
       const date = document.getElementById('expDate').value;
-      const note = document.getElementById('expNote').value.trim();
-      if (!name || !amount) { alert('Please enter expense name and amount.'); return; }
-      expenses.unshift({ id: Date.now(), name, cat, amount, date, note, by: 'Shalom K.' });
-      document.getElementById('expName').value = '';
-      document.getElementById('expAmount').value = '';
-      document.getElementById('expNote').value = '';
-      filterExp(); renderCatBreakdown();
+      
+      if (!name || !amount || !date) { 
+        alert('Please enter name, amount and date.'); 
+        return; 
+      }
+      
+      const formData = new FormData();
+      if (editId) formData.append('expense_id', editId);
+      formData.append('expense_name', name);
+      formData.append('amount', amount);
+      formData.append('category', cat);
+      formData.append('expense_date', date);
+
+      try {
+        const res = await fetch('../backend/expense_actions.php', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (data.success) {
+          showNotification('Success', data.message, 'success');
+          // Reset form
+          editId = null;
+          document.getElementById('expName').value = '';
+          document.getElementById('expAmount').value = '';
+          document.querySelector('.btn-add-exp').innerHTML = '<i class="bi bi-plus-circle-fill"></i> Add Expense';
+          loadExpenses();
+        } else {
+          showNotification('Error', data.message, 'error');
+        }
+      } catch (err) {
+        console.error('Error adding expense:', err);
+      }
     }
 
     function openEdit(id) {
       editId = id;
-      const e = expenses.find(x => x.id === id);
-      document.getElementById('eName').value = e.name;
-      document.getElementById('eAmount').value = e.amount;
-      document.getElementById('eDate').value = e.date;
-      document.getElementById('eCat').value = e.cat;
-      document.getElementById('eNote').value = e.note;
-      document.getElementById('editModal').classList.add('open');
-    }
-
-    function closeEdit() { document.getElementById('editModal').classList.remove('open'); editId = null; }
-
-    function saveEdit() {
-      const e = expenses.find(x => x.id === editId);
-      e.name = document.getElementById('eName').value;
-      e.amount = parseInt(document.getElementById('eAmount').value) || 0;
-      e.date = document.getElementById('eDate').value;
-      e.cat = document.getElementById('eCat').value;
-      e.note = document.getElementById('eNote').value;
-      closeEdit(); filterExp(); renderCatBreakdown();
+      const exp = allExpenses.find(x => x.expense_id == id);
+      if (!exp) return;
+      
+      document.getElementById('expName').value = exp.expense_name;
+      document.getElementById('expAmount').value = exp.amount;
+      document.getElementById('expDate').value = exp.expense_date.split(' ')[0];
+      
+      // Select category
+      const rad = document.querySelector(`input[name="cat"][value="${exp.category}"]`);
+      if (rad) rad.checked = true;
+      
+      // Update button
+      document.querySelector('.btn-add-exp').innerHTML = '<i class="bi bi-check-circle-fill"></i> Save Changes';
+      
+      // Scroll to form
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function openConfirm(id) {
       deleteId = id;
-      document.getElementById('delExpName').textContent = expenses.find(x => x.id === id).name;
+      const exp = allExpenses.find(x => x.expense_id == id);
+      document.getElementById('delExpName').textContent = exp.expense_name;
       document.getElementById('confirmDel').classList.add('open');
     }
+    
     function closeConfirm() { document.getElementById('confirmDel').classList.remove('open'); deleteId = null; }
-    function doDelete() { expenses = expenses.filter(x => x.id !== deleteId); closeConfirm(); filterExp(); renderCatBreakdown(); }
+    
+    async function doDelete() {
+      const formData = new FormData();
+      formData.append('action', 'delete');
+      formData.append('expense_id', deleteId);
+
+      try {
+        const res = await fetch('../backend/expense_actions.php', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (data.success) {
+          showNotification('Deleted', data.message, 'success');
+          closeConfirm();
+          loadExpenses();
+        }
+      } catch (err) {
+        console.error('Error deleting expense:', err);
+      }
+    }
 
     function toggleMobileMenu() {
       const sb = document.getElementById('sidebar');
@@ -2019,11 +2076,10 @@
         document.getElementById('sidebar').classList.add('col');
         document.body.classList.add('col-mode');
       }
-      renderExpenses(expenses);
       renderCatBreakdown();
+      loadExpenses();
     });
   </script>
-  <script src="js/notifications.js"></script>
 </body>
 
 </html>

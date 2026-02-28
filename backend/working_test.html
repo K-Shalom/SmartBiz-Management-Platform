@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Working API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result { margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        pre { background: #f5f5f5; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Working API Test</h1>
+    
+    <h2>Step 1: Test Basic Connection</h2>
+    <button onclick="testBasic()">Test Basic API</button>
+    <div id="basicResult" class="result"></div>
+    
+    <h2>Step 2: Test Login</h2>
+    <button onclick="testLogin()">Test Login</button>
+    <div id="loginResult" class="result"></div>
+    
+    <h2>Step 3: Test Dashboard</h2>
+    <button onclick="testDashboard()">Test Dashboard</button>
+    <div id="dashboardResult" class="result"></div>
+    
+    <script>
+        function showResult(id, data) {
+            document.getElementById(id).innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+        }
+        
+        function testBasic() {
+            fetch('./login_test.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'username=admin&password=admin123'
+            })
+            .then(response => response.json())
+            .then(data => showResult('basicResult', data))
+            .catch(error => showResult('basicResult', {error: error.message}));
+        }
+        
+        function testLogin() {
+            fetch('./api_login.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({username: 'admin', password: 'admin123'})
+            })
+            .then(response => response.json())
+            .then(data => showResult('loginResult', data))
+            .catch(error => showResult('loginResult', {error: error.message}));
+        }
+        
+        function testDashboard() {
+            fetch('./api_dashboard.php')
+            .then(response => response.json())
+            .then(data => showResult('dashboardResult', data))
+            .catch(error => showResult('dashboardResult', {error: error.message}));
+        }
+    </script>
+</body>
+</html>

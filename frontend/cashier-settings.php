@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -10,14 +10,14 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
-  <link href="css/notifications.css" rel="stylesheet">
+  <link href="../css/notifications.css" rel="stylesheet">
   <style>
     :root {
-      --sb-bg: var(--card);
-      --sb-border: var(--border);
-      --sb-text: var(--muted);
-      --sb-active-bg: var(--green-l);
-      --sb-hover: var(--subtle);
+      --sb-bg: #111827;
+      --sb-border: #1f2937;
+      --sb-text: #9ca3af;
+      --sb-active-bg: rgba(16, 185, 129, .12);
+      --sb-hover: #1f2937;
       --sb-w: 240px;
       --sb-w-col: 64px;
       --bg: #f8fafc;
@@ -971,43 +971,40 @@
       <div class="logo-mark">SB</div>
       <div class="brand-txt">
         <div class="brand-name">Smart<span>Biz</span></div>
-        <div class="brand-sub">Management Platform</div>
+        <div class="brand-sub">Cashier Portal</div>
       </div>
       <div class="sb-toggle" onclick="toggleSidebar()"><i class="bi bi-chevron-left"></i></div>
     </div>
     <nav class="sb-nav">
-      <div class="nav-lbl">Overview</div>
-      <a class="nav-a" href="admin-dashboard.html" data-tip="Dashboard"><i class="bi bi-grid-1x2-fill"></i><span
+      <div class="role-banner"
+        style="font-size: 11px; padding: 12px; color: var(--green); font-weight: 600; display: flex; align-items: center; gap: 8px;">
+        <i class="bi bi-person-badge-fill"></i>
+        <span>Cashier Access</span>
+      </div>
+
+      <div class="nav-lbl">My Workspace</div>
+      <a class="nav-a" href="cashier-dashboard.php" data-tip="Dashboard"><i class="bi bi-grid-1x2-fill"></i><span
           class="lbl">Dashboard</span></a>
-      <div class="nav-lbl">Management</div>
-      <a class="nav-a" href="products.html" data-tip="Products"><i class="bi bi-box-seam-fill"></i><span
-          class="lbl">Products</span></a>
-      <a class="nav-a" href="services.html" data-tip="Services"><i class="bi bi-wrench-adjustable-circle-fill"></i><span
-          class="lbl">Services</span></a>
-      <a class="nav-a" href="users.html" data-tip="Users"><i class="bi bi-people-fill"></i><span
-          class="lbl">Users</span></a>
-      <a class="nav-a" href="clients.html" data-tip="Clients"><i class="bi bi-person-lines-fill"></i><span
-          class="lbl">Clients</span></a>
-      <div class="nav-lbl">Finance</div>
-      <a class="nav-a" href="sales.html" data-tip="Sales"><i class="bi bi-cart-fill"></i><span
-          class="lbl">Sales</span></a>
-      <a class="nav-a" href="expenses.html" data-tip="Expenses"><i class="bi bi-wallet2"></i><span
-          class="lbl">Expenses</span></a>
-      <a class="nav-a" href="profit-loss.html" data-tip="Profit & Loss"><i class="bi bi-graph-up-arrow"></i><span
-          class="lbl">Profit & Loss</span></a>
-      <div class="nav-lbl">Reports</div>
-      <a class="nav-a" href="reports.html" data-tip="Reports"><i class="bi bi-file-earmark-bar-graph-fill"></i><span
-          class="lbl">Reports</span></a>
+      <a class="nav-a" href="cashier-dashboard.php" data-tip="Record Sale"><i class="bi bi-cart-plus-fill"></i><span
+          class="lbl">Record Sale</span></a>
+      <a class="nav-a" href="cashier-sales.php" data-tip="My Sales"><i class="bi bi-receipt"></i><span class="lbl">My
+          Sales</span></a>
+      <div class="nav-lbl">View Only</div>
+      <a class="nav-a" href="cashier-products.php" data-tip="Products"><i class="bi bi-box-seam"></i><span
+          class="lbl">View Products</span></a>
+      <a class="nav-a" href="cashier-expenses.php" data-tip="Expenses"><i class="bi bi-wallet2"></i><span
+          class="lbl">Record Expense</span></a>
+
       <div class="nav-lbl">Account</div>
-      <a class="nav-a active" href="settings.html" data-tip="Settings"><i class="bi bi-gear-fill"></i><span
+      <a class="nav-a active" href="cashier-settings.php" data-tip="Settings"><i class="bi bi-gear-fill"></i><span
           class="lbl">Settings</span></a>
     </nav>
     <div class="sb-footer">
-      <a href="index.html" class="user-row">
-        <div class="av">SK</div>
+      <a href="logout.php" class="user-row">
+        <div class="av">AM</div>
         <div class="user-inf">
-          <div class="u-name">Shalom K.</div>
-          <div class="u-role">Admin</div>
+          <div class="u-name">Alice Mukamana</div>
+          <div class="u-role">Cashier</div>
         </div>
         <i class="bi bi-box-arrow-right u-out"></i>
       </a>
@@ -1045,7 +1042,7 @@
             </div>
           </div>
         </div>
-        <a href="settings.html" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
+        <a href="cashier-settings.php" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
         <div class="icon-btn" onclick="toggleTheme()" title="Toggle Theme"><i class="bi bi-moon-stars"
             id="themeIcon"></i></div>
       </div>
@@ -1055,11 +1052,11 @@
 
       <!-- Profile summary -->
       <div class="profile-card" style="margin-bottom:20px;">
-        <div class="pc-av">SK</div>
+        <div class="pc-av">AM</div>
         <div class="pc-info">
-          <div class="pc-name">Shalom Kubwimbabazi</div>
-          <div class="pc-detail">shalom.k Â· shalom@smartbiz.rw Â· 0788000001</div>
-          <div class="pc-badge"><i class="bi bi-shield-lock-fill"></i> Administrator</div>
+          <div class="pc-name">Alice Mukamana</div>
+          <div class="pc-detail">alice.m Â· alice@smartbiz.rw Â· 0788000003</div>
+          <div class="pc-badge"><i class="bi bi-person-badge-fill"></i> Cashier</div>
         </div>
         <button class="btn btn-ghost" style="color:#9ca3af;border-color:#374151;" onclick="switchTab('profile')"><i
             class="bi bi-pencil"></i> Edit Profile</button>
@@ -1071,17 +1068,11 @@
         <div class="settings-nav">
           <div class="snav-item active" onclick="switchTab('profile',this)"><i class="bi bi-person-fill"></i>My Profile
           </div>
-          <div class="snav-item" onclick="switchTab('business',this)"><i class="bi bi-building"></i>Business Info</div>
           <div class="snav-divider"></div>
           <div class="snav-item" onclick="switchTab('security',this)"><i class="bi bi-shield-lock-fill"></i>Security
           </div>
-          <div class="snav-item" onclick="switchTab('notifications',this)"><i class="bi bi-bell-fill"></i>Notifications
-          </div>
           <div class="snav-item" onclick="switchTab('appearance',this)"><i class="bi bi-palette-fill"></i>Appearance
           </div>
-          <div class="snav-divider"></div>
-          <div class="snav-item" onclick="switchTab('danger',this)" style="color:var(--red);"><i
-              class="bi bi-exclamation-triangle-fill"></i>Danger Zone</div>
         </div>
 
         <!-- Content panels -->
@@ -1111,56 +1102,6 @@
             <div class="sp-foot"><button class="btn btn-ghost">Discard</button><button class="btn btn-primary"
                 onclick="showToast('Profile updated successfully!')"><i class="bi bi-check-lg"></i> Save
                 Profile</button></div>
-          </div>
-
-          <!-- Business -->
-          <div class="settings-panel" id="panel-business">
-            <div class="sp-head">
-              <div class="sp-head-icon" style="background:var(--blue-l);color:var(--blue);"><i
-                  class="bi bi-building"></i></div>
-              <div>
-                <h3>Business Information</h3>
-                <p>Details that appear on invoices and reports</p>
-              </div>
-            </div>
-            <div class="sp-body">
-              <div class="sf"><label>Business Name</label><input type="text" value="SmartBiz Karongi" /></div>
-              <div class="srow">
-                <div class="sf"><label>Business Type</label><select>
-                    <option>Retail Shop</option>
-                    <option>Wholesale</option>
-                    <option>Service Business</option>
-                    <option>Mixed</option>
-                  </select></div>
-                <div class="sf"><label>Registration No.</label><input type="text" placeholder="e.g. RCA-0001234" />
-                </div>
-              </div>
-              <div class="srow">
-                <div class="sf"><label>Province</label><select>
-                    <option>Western Province</option>
-                    <option>Kigali City</option>
-                    <option>Eastern Province</option>
-                    <option>Northern Province</option>
-                    <option>Southern Province</option>
-                  </select></div>
-                <div class="sf"><label>District</label><input type="text" value="Karongi" /></div>
-              </div>
-              <div class="sf"><label>Address / Sector</label><input type="text"
-                  placeholder="e.g. Bwishyura Sector, Rubengera" /></div>
-              <div class="srow">
-                <div class="sf"><label>Business Phone</label><input type="tel" value="0788000001" /></div>
-                <div class="sf"><label>Business Email</label><input type="email" value="info@smartbiz.rw" /></div>
-              </div>
-              <div class="sf"><label>Currency</label>
-                <select>
-                  <option>RWF â€” Rwandan Franc</option>
-                  <option>USD â€” US Dollar</option>
-                  <option>EUR â€” Euro</option>
-                </select>
-              </div>
-            </div>
-            <div class="sp-foot"><button class="btn btn-ghost">Discard</button><button class="btn btn-primary"
-                onclick="showToast('Business info saved!')"><i class="bi bi-check-lg"></i> Save Changes</button></div>
           </div>
 
           <!-- Security -->
@@ -1211,89 +1152,6 @@
             <div class="sp-foot"><button class="btn btn-ghost">Cancel</button><button class="btn btn-primary"
                 onclick="showToast('Password changed successfully!')"><i class="bi bi-check-lg"></i> Update
                 Password</button></div>
-          </div>
-
-          <!-- Notifications -->
-          <div class="settings-panel" id="panel-notifications">
-            <div class="sp-head">
-              <div class="sp-head-icon" style="background:var(--amber-l);color:var(--amber);"><i
-                  class="bi bi-bell-fill"></i></div>
-              <div>
-                <h3>Notifications</h3>
-                <p>Choose what alerts you receive</p>
-              </div>
-            </div>
-            <div class="sp-body">
-              <div class="toggle-row">
-                <div class="toggle-info">
-                  <div class="toggle-title">New Sale Recorded</div>
-                  <div class="toggle-desc">Get notified every time a sale is completed</div>
-                </div>
-                <label class="toggle">
-                  <input type="checkbox" checked />
-                  <span class="toggle-track"></span>
-                  <span class="toggle-thumb"></span>
-                </label>
-              </div>
-              <div class="toggle-row">
-                <div class="toggle-info">
-                  <div class="toggle-title">Low Stock Alert</div>
-                  <div class="toggle-desc">Alert when product stock drops to 3 or below</div>
-                </div>
-                <label class="toggle">
-                  <input type="checkbox" checked />
-                  <span class="toggle-track"></span>
-                  <span class="toggle-thumb"></span>
-                </label>
-              </div>
-              <div class="toggle-row">
-                <div class="toggle-info">
-                  <div class="toggle-title">Daily Sales Summary</div>
-                  <div class="toggle-desc">Receive a daily digest of sales activity</div>
-                </div>
-                <label class="toggle">
-                  <input type="checkbox" checked />
-                  <span class="toggle-track"></span>
-                  <span class="toggle-thumb"></span>
-                </label>
-              </div>
-              <div class="toggle-row">
-                <div class="toggle-info">
-                  <div class="toggle-title">New Expense Added</div>
-                  <div class="toggle-desc">Notify when a new expense is recorded</div>
-                </div>
-                <label class="toggle">
-                  <input type="checkbox" />
-                  <span class="toggle-track"></span>
-                  <span class="toggle-thumb"></span>
-                </label>
-              </div>
-              <div class="toggle-row">
-                <div class="toggle-info">
-                  <div class="toggle-title">Monthly Report Ready</div>
-                  <div class="toggle-desc">Alert when the monthly report is generated</div>
-                </div>
-                <label class="toggle">
-                  <input type="checkbox" checked />
-                  <span class="toggle-track"></span>
-                  <span class="toggle-thumb"></span>
-                </label>
-              </div>
-              <div class="toggle-row">
-                <div class="toggle-info">
-                  <div class="toggle-title">User Login Activity</div>
-                  <div class="toggle-desc">Get notified of new logins to the system</div>
-                </div>
-                <label class="toggle">
-                  <input type="checkbox" />
-                  <span class="toggle-track"></span>
-                  <span class="toggle-thumb"></span>
-                </label>
-              </div>
-            </div>
-            <div class="sp-foot"><button class="btn btn-primary"
-                onclick="showToast('Notification preferences saved!')"><i class="bi bi-check-lg"></i> Save
-                Preferences</button></div>
           </div>
 
           <!-- Appearance -->
@@ -1355,49 +1213,6 @@
             </div>
             <div class="sp-foot"><button class="btn btn-primary" onclick="showToast('Appearance settings saved!')"><i
                   class="bi bi-check-lg"></i> Save</button></div>
-          </div>
-
-          <!-- Danger Zone -->
-          <div class="settings-panel" id="panel-danger">
-            <div class="sp-head">
-              <div class="sp-head-icon" style="background:var(--red-l);color:var(--red);"><i
-                  class="bi bi-exclamation-triangle-fill"></i></div>
-              <div>
-                <h3>Danger Zone</h3>
-                <p>Irreversible actions â€” proceed with caution</p>
-              </div>
-            </div>
-            <div class="sp-body" style="padding:0;">
-              <div class="danger-zone">
-                <div class="dz-head"><i class="bi bi-exclamation-triangle-fill"></i><span>Dangerous Actions</span></div>
-                <div class="dz-item">
-                  <div class="dz-item-info">
-                    <div class="dz-item-title">Reset All Sales Data</div>
-                    <div class="dz-item-desc">Permanently delete all sales records. This cannot be undone.</div>
-                  </div>
-                  <button class="btn btn-danger btn-sm"
-                    onclick="if(confirm('Are you sure? This cannot be undone.'))showToast('Action cancelled â€” demo only.')"><i
-                      class="bi bi-trash3"></i> Reset</button>
-                </div>
-                <div class="dz-item">
-                  <div class="dz-item-info">
-                    <div class="dz-item-title">Export All Data</div>
-                    <div class="dz-item-desc">Download a full backup of all business data as a ZIP file.</div>
-                  </div>
-                  <button class="btn btn-ghost btn-sm" onclick="showToast('Backup export started!')"><i
-                      class="bi bi-download"></i> Export</button>
-                </div>
-                <div class="dz-item">
-                  <div class="dz-item-info">
-                    <div class="dz-item-title">Delete Account</div>
-                    <div class="dz-item-desc">Permanently remove this account and all associated data.</div>
-                  </div>
-                  <button class="btn btn-danger btn-sm"
-                    onclick="if(confirm('This will permanently delete everything. Are you absolutely sure?'))alert('Protected â€” demo only.')"><i
-                      class="bi bi-person-dash"></i> Delete</button>
-                </div>
-              </div>
-            </div>
           </div>
 
         </div>
@@ -1470,7 +1285,7 @@
       }
     });
   </script>
-  <script src="js/notifications.js"></script>
+  <script src="../js/notifications.js"></script>
 </body>
 
 </html>

@@ -5,12 +5,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmartBiz — Sales</title>
-  <link rel="stylesheet" href="css/notifications.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
     rel="stylesheet" />
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
+  <link href="../css/notifications.css" rel="stylesheet">
   <style>
     :root {
       --sb-bg: var(--card);
@@ -77,7 +77,7 @@
       overflow-x: hidden;
     }
 
-    /* ── SIDEBAR ── */
+    /* â”€â”€ SIDEBAR â”€â”€ */
     .sidebar {
       width: var(--sb-w);
       height: 100vh;
@@ -387,7 +387,7 @@
       opacity: 0;
     }
 
-    /* ── MAIN ── */
+    /* â”€â”€ MAIN â”€â”€ */
     .main {
       margin-left: var(--sb-w);
       flex: 1;
@@ -401,7 +401,7 @@
       margin-left: var(--sb-w-col);
     }
 
-    /* ── TOPBAR ── */
+    /* â”€â”€ TOPBAR â”€â”€ */
     .topbar {
       height: 64px;
       background: var(--card);
@@ -466,13 +466,13 @@
       border: 1.5px solid var(--card);
     }
 
-    /* ── CONTENT ── */
+    /* â”€â”€ CONTENT â”€â”€ */
     .content {
       flex: 1;
       padding: 24px 28px;
     }
 
-    /* ── BUTTONS ── */
+    /* â”€â”€ BUTTONS â”€â”€ */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -540,7 +540,7 @@
       color: #fff;
     }
 
-    /* ── PAGE HEAD ── */
+    /* â”€â”€ PAGE HEAD â”€â”€ */
     .page-head {
       display: flex;
       justify-content: space-between;
@@ -561,7 +561,7 @@
       margin-top: 2px;
     }
 
-    /* ── STAT STRIP ── */
+    /* â”€â”€ STAT STRIP â”€â”€ */
     .stat-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -681,7 +681,7 @@
       color: var(--muted);
     }
 
-    /* ── FILTER BAR ── */
+    /* â”€â”€ FILTER BAR â”€â”€ */
     .filter-bar {
       display: flex;
       gap: 10px;
@@ -766,7 +766,7 @@
       font-size: 12px;
     }
 
-    /* ── TABLE PANEL ── */
+    /* â”€â”€ TABLE PANEL â”€â”€ */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -976,7 +976,7 @@
       cursor: not-allowed;
     }
 
-    /* ── INVOICE MODAL ── */
+    /* â”€â”€ INVOICE MODAL â”€â”€ */
     .overlay {
       position: fixed;
       inset: 0;
@@ -1300,20 +1300,8 @@
         margin-left: 0 !important;
       }
 
-      .content {
-        padding: 16px;
-      }
-
       .topbar {
         padding: 0 16px;
-      }
-
-      .topbar h1 {
-        font-size: 18px;
-      }
-
-      .topbar p {
-        display: none;
       }
 
       .hamburger {
@@ -1337,16 +1325,16 @@
       }
 
       .stat-strip {
-        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-columns: 1fr !important;
       }
 
-      .filter-row {
+      .filter-bar {
         flex-direction: column;
         align-items: stretch !important;
         gap: 12px !important;
       }
 
-      .search-box {
+      .srch-wrap {
         width: 100% !important;
       }
 
@@ -1356,9 +1344,17 @@
         gap: 12px;
       }
 
-      .page-head .btn {
+      .page-head>div:last-child {
         width: 100%;
+      }
+
+      .page-head>div:last-child .btn {
+        flex: 1;
         justify-content: center;
+      }
+
+      .tb-p {
+        display: none;
       }
     }
 
@@ -1381,63 +1377,69 @@
 
 <body>
 
-  <!-- ══ SIDEBAR ══ -->
+  <!-- â•â• SIDEBAR â•â• -->
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
       <div class="logo-mark">SB</div>
       <div class="brand-txt">
         <div class="brand-name">Smart<span>Biz</span></div>
-        <div class="brand-sub">Management Platform</div>
+        <div class="brand-sub">Cashier Portal</div>
       </div>
-      <div class="sb-toggle" onclick="toggleSidebar()"><i class="bi bi-chevron-left"></i></div>
+      <div class="sb-toggle" onclick="toggleSidebar()">
+        <i class="bi bi-chevron-left"></i>
+      </div>
     </div>
+
     <nav class="sb-nav">
-      <div class="nav-lbl">Overview</div>
-      <a class="nav-a" href="admin-dashboard.html" data-tip="Dashboard"><i class="bi bi-grid-1x2-fill"></i><span
-          class="lbl">Dashboard</span></a>
-      <div class="nav-lbl">Management</div>
-      <a class="nav-a" href="products.html" data-tip="Products"><i class="bi bi-box-seam-fill"></i><span
-          class="lbl">Products</span><span class="nbadge">12</span></a>
-      <a class="nav-a" href="services.html" data-tip="Services"><i class="bi bi-wrench-adjustable-circle-fill"></i><span
-          class="lbl">Services</span></a>
-      <a class="nav-a" href="users.html" data-tip="Users"><i class="bi bi-people-fill"></i><span
-          class="lbl">Users</span></a>
-      <a class="nav-a" href="clients.html" data-tip="Clients"><i class="bi bi-person-lines-fill"></i><span
-          class="lbl">Clients</span></a>
-      <div class="nav-lbl">Finance</div>
-      <a class="nav-a active" href="sales.html" data-tip="Sales"><i class="bi bi-cart-fill"></i><span
-          class="lbl">Sales</span></a>
-      <a class="nav-a" href="expenses.html" data-tip="Expenses"><i class="bi bi-wallet2"></i><span
-          class="lbl">Expenses</span></a>
-      <a class="nav-a" href="profit-loss.html" data-tip="Profit & Loss"><i class="bi bi-graph-up-arrow"></i><span
-          class="lbl">Profit & Loss</span></a>
-      <div class="nav-lbl">Reports</div>
-      <a class="nav-a" href="reports.html" data-tip="Reports"><i class="bi bi-file-earmark-bar-graph-fill"></i><span
-          class="lbl">Reports</span></a>
+      <div class="role-banner">
+        <i class="bi bi-person-badge-fill"></i>
+        <span>Cashier Access</span>
+      </div>
+
+      <div class="nav-lbl">My Workspace</div>
+      <a class="nav-a" href="cashier-dashboard.php" data-tip="Dashboard">
+        <i class="bi bi-grid-1x2-fill"></i><span class="lbl">Dashboard</span>
+      </a>
+      <a class="nav-a" href="cashier-dashboard.php" data-tip="Record Sale">
+        <i class="bi bi-cart-plus-fill"></i><span class="lbl">Record Sale</span>
+      </a>
+      <a class="nav-a active" href="cashier-sales.php" data-tip="My Sales">
+        <i class="bi bi-receipt"></i><span class="lbl">My Sales</span>
+      </a>
+
+      <div class="nav-lbl">View Only</div>
+      <a class="nav-a" href="cashier-products.php" data-tip="Products">
+        <i class="bi bi-box-seam"></i><span class="lbl">View Products</span>
+      </a>
+      <a class="nav-a" href="cashier-expenses.php" data-tip="Expenses">
+        <i class="bi bi-wallet2"></i><span class="lbl">Record Expense</span>
+      </a>
     </nav>
+
     <div class="sb-footer">
-      <a href="index.html" class="user-row">
-        <div class="avatar">SK</div>
+      <a href="logout.php" class="user-row">
+        <div class="avatar">AM</div>
         <div class="user-inf">
-          <div class="u-name">Shalom K.</div>
-          <div class="u-role">Admin</div>
+          <div class="u-name">Alice Mukamana</div>
+          <div class="u-role">Cashier</div>
         </div>
-        <i class="bi bi-box-arrow-right u-out"></i>
+        <i class="bi bi-box-arrow-right u-logout"></i>
       </a>
     </div>
   </aside>
 
-  <!-- ══ MAIN ══ -->
+  <!-- â•â• MAIN â•â• -->
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileMenu()"></div>
-  <div class="main" id="mainWrap">
+  <div class="main">
     <div class="topbar">
       <div style="display:flex; align-items:center;">
         <div class="hamburger" onclick="toggleMobileMenu()">
           <i class="bi bi-list"></i>
         </div>
         <div>
-          <h1>Sales</h1>
-          <p>Monitor and manage all transactions</p>
+          <h1>Sales History</h1>
+          <p class="tb-p" style="font-size: 12px; color: var(--muted); margin-top:2px;">Monitor and manage all
+            transactions</p>
         </div>
       </div>
       <div class="top-right">
@@ -1459,7 +1461,7 @@
             </div>
           </div>
         </div>
-        <a href="settings.html" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
+        <a href="cashier-settings.php" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
         <div class="icon-btn" onclick="toggleTheme()" title="Toggle Theme"><i class="bi bi-moon-stars"
             id="themeIcon"></i></div>
       </div>
@@ -1483,33 +1485,33 @@
       <div class="stat-strip">
         <div class="ss ss-g" style="animation-delay:.04s">
           <div class="ss-top">
-            <div class="ss-icon si-g"><i class="bi bi-cart-check-fill"></i></div><span class="trend t-up"><i
-                class="bi bi-arrow-up"></i>14%</span>
+            <div class="ss-icon si-g"><i class="bi bi-cart-check-fill"></i></div><span class="trend t-up" id="statSalesTrend"><i
+                class="bi bi-arrow-up"></i>0%</span>
           </div>
-          <div class="ss-val">RWF 1,240,500</div>
-          <div class="ss-lbl">Total Sales — Feb 2026</div>
+          <div class="ss-val" id="statTotalSales">RWF 0</div>
+          <div class="ss-lbl" id="statSalesLabel">Total Sales — Loading...</div>
         </div>
         <div class="ss ss-b" style="animation-delay:.08s">
           <div class="ss-top">
-            <div class="ss-icon si-b"><i class="bi bi-receipt"></i></div><span class="trend t-up"><i
-                class="bi bi-arrow-up"></i>8</span>
+            <div class="ss-icon si-b"><i class="bi bi-receipt"></i></div><span class="trend t-up" id="statInvoiceTrend"><i
+                class="bi bi-arrow-up"></i>0</span>
           </div>
-          <div class="ss-val">41</div>
+          <div class="ss-val" id="statInvoiceCount">0</div>
           <div class="ss-lbl">Total Invoices</div>
         </div>
         <div class="ss ss-a" style="animation-delay:.12s">
           <div class="ss-top">
-            <div class="ss-icon si-a"><i class="bi bi-hourglass-split"></i></div><span class="trend t-dn">3
+            <div class="ss-icon si-a"><i class="bi bi-hourglass-split"></i></div><span class="trend t-dn" id="statPendingTrend">0
               pending</span>
           </div>
-          <div class="ss-val">RWF 195,000</div>
+          <div class="ss-val" id="statPendingPayments">RWF 0</div>
           <div class="ss-lbl">Pending Payments</div>
         </div>
         <div class="ss ss-p" style="animation-delay:.16s">
           <div class="ss-top">
-            <div class="ss-icon si-p"><i class="bi bi-cash-stack"></i></div><span class="trend t-up">Top</span>
+            <div class="ss-icon si-p"><i class="bi bi-cash-stack"></i></div><span class="trend t-up">Live</span>
           </div>
-          <div class="ss-val">RWF 30,254</div>
+          <div class="ss-val" id="statAvgSale">RWF 0</div>
           <div class="ss-lbl">Avg. Sale Value</div>
         </div>
       </div>
@@ -1574,11 +1576,10 @@
         </div>
       </div>
 
-
     </div>
   </div>
 
-  <!-- ══ INVOICE MODAL ══ -->
+  <!-- â•â• INVOICE MODAL â•â• -->
   <div class="overlay" id="invoiceModal">
     <div class="modal">
       <div class="modal-head">
@@ -1594,7 +1595,7 @@
     </div>
   </div>
 
-  <!-- ══ DELETE CONFIRM ══ -->
+  <!-- â•â• DELETE CONFIRM â•â• -->
   <div class="confirm-overlay" id="confirmDel">
     <div class="confirm-box">
       <div class="confirm-icon"><i class="bi bi-trash3-fill"></i></div>
@@ -1607,7 +1608,6 @@
     </div>
   </div>
 
-  <script src="js/notifications.js"></script>
   <script>
     function toggleTheme() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -1625,19 +1625,50 @@
         if (icon) icon.className = 'bi bi-sun-fill';
       }
     });
-    /* ── DATA ── */
-    let sales = [
-      { id: 1, inv: 'INV-0041', client: 'Jean Bosco', phone: '0788001001', amount: 45000, disc: 0, final: 45000, method: 'MOMO', date: '2026-02-23', status: 'Paid', cashier: 'Alice M.', items: [{ name: 'Mouse Wireless', qty: 1, price: 12000 }, { name: 'USB Cable', qty: 3, price: 3500 }, { name: 'Keyboard USB', qty: 1, price: 8000 }] },
-      { id: 2, inv: 'INV-0040', client: 'Amina Uwera', phone: '0788002002', amount: 120000, disc: 5000, final: 115000, method: 'CASH', date: '2026-02-23', status: 'Paid', cashier: 'Shalom K.', items: [{ name: 'Laptop HP 15', qty: 1, price: 450000 }, { name: 'Laptop Stand', qty: 1, price: 9500 }] },
-      { id: 3, inv: 'INV-0039', client: 'Patrick Nk.', phone: '0788003003', amount: 67500, disc: 0, final: 67500, method: 'BANK', date: '2026-02-22', status: 'Pending', cashier: 'Alice M.', items: [{ name: 'Monitor 24"', qty: 1, price: 120000 }] },
-      { id: 4, inv: 'INV-0038', client: 'Grace Mutoni', phone: '0788004004', amount: 32000, disc: 2000, final: 30000, method: 'MOMO', date: '2026-02-22', status: 'Paid', cashier: 'Shalom K.', items: [{ name: 'Headphones BT', qty: 1, price: 35000 }] },
-      { id: 5, inv: 'INV-0037', client: 'Eric Habimana', phone: '0788005005', amount: 88000, disc: 0, final: 88000, method: 'CASH', date: '2026-02-21', status: 'Failed', cashier: 'Alice M.', items: [{ name: 'Webcam HD', qty: 2, price: 22000 }, { name: 'USB Hub', qty: 1, price: 14000 }] },
-      { id: 6, inv: 'INV-0036', client: 'Diane Uwase', phone: '0788006006', amount: 14000, disc: 0, final: 14000, method: 'MOMO', date: '2026-02-21', status: 'Paid', cashier: 'Shalom K.', items: [{ name: 'USB Hub 7-Port', qty: 1, price: 14000 }] },
-      { id: 7, inv: 'INV-0035', client: 'Peter Mugisha', phone: '0788007007', amount: 55000, disc: 5000, final: 50000, method: 'CASH', date: '2026-02-20', status: 'Paid', cashier: 'Alice M.', items: [{ name: 'Power Bank', qty: 2, price: 18000 }, { name: 'Flash Drive', qty: 3, price: 6500 }] },
-      { id: 8, inv: 'INV-0034', client: 'Clara Ingabire', phone: '0788008008', amount: 9500, disc: 0, final: 9500, method: 'MOMO', date: '2026-02-20', status: 'Paid', cashier: 'Shalom K.', items: [{ name: 'Laptop Stand', qty: 1, price: 9500 }] },
-      { id: 9, inv: 'INV-0033', client: 'David Niyomugabo', phone: '0788009009', amount: 450000, disc: 20000, final: 430000, method: 'BANK', date: '2026-02-19', status: 'Pending', cashier: 'Shalom K.', items: [{ name: 'Laptop HP 15', qty: 1, price: 450000 }] },
-      { id: 10, inv: 'INV-0032', client: 'Josiane Uwimana', phone: '0788010010', amount: 26000, disc: 0, final: 26000, method: 'CASH', date: '2026-02-19', status: 'Paid', cashier: 'Alice M.', items: [{ name: 'HDMI Cable', qty: 2, price: 4500 }, { name: 'Mouse Wireless', qty: 1, price: 12000 }, { name: 'USB Cable', qty: 3, price: 3500 }] },
-    ];
+    /* â”€â”€ DATA â”€â”€ */
+    let sales = [];
+    let deleteId = null;
+
+    function loadSales() {
+      fetch('../backend/api.php/sales')
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            sales = data.sales.map(s => ({
+              id: s.sale_id,
+              inv: s.invoice_no,
+              client: s.client_name || 'Guest',
+              phone: s.phone_number || '',
+              amount: parseFloat(s.total_amount),
+              disc: parseFloat(s.discount),
+              final: parseFloat(s.final_amount),
+              method: s.payment_method,
+              date: s.sale_date.slice(0, 10),
+              status: s.payment_status || 'Paid',
+              cashier: s.user_name || 'System',
+              items: []
+            }));
+            
+            // Update stats
+            const totalSales = sales.reduce((acc, s) => acc + s.final, 0);
+            const pendingSales = sales.filter(s => s.status === 'Pending');
+            const pendingTotal = pendingSales.reduce((acc, s) => acc + s.final, 0);
+            const avgSale = sales.length ? (totalSales / sales.length) : 0;
+
+            document.getElementById('statTotalSales').textContent = fmtRWF(totalSales);
+            document.getElementById('statInvoiceCount').textContent = sales.length;
+            document.getElementById('statPendingPayments').textContent = fmtRWF(pendingTotal);
+            document.getElementById('statAvgSale').textContent = fmtRWF(avgSale);
+            document.getElementById('statPendingTrend').textContent = `${pendingSales.length} pending`;
+            
+            const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            const now = new Date();
+            document.getElementById('statSalesLabel').textContent = `Total Sales — ${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+            
+            renderSales(sales);
+          }
+        });
+    }
 
     let deleteId = null;
 
@@ -1697,71 +1728,107 @@
       ));
     }
 
-    /* ── Invoice modal ── */
+    /* â”€â”€ Invoice modal â”€â”€ */
     function viewInvoice(id) {
-      const s = sales.find(x => x.id === id);
-      document.getElementById('invModalTitle').textContent = `Invoice #${s.inv}`;
-      const statusColor = { Paid: 'var(--green)', Pending: 'var(--amber)', Failed: 'var(--red)' };
-      document.getElementById('invoiceContent').innerHTML = `
-      <div class="inv-header">
-        <div>
-          <div class="inv-logo">Smart<span>Biz</span></div>
-          <div style="font-size:12px;color:var(--muted);margin-top:3px;">Karongi, Western Province, Rwanda</div>
-        </div>
-        <div class="inv-meta">
-          <div class="inv-no">#${s.inv}</div>
-          <div class="inv-date">Issued: ${s.date}</div>
-          <div style="margin-top:6px;">${statusBadge(s.status)}</div>
-        </div>
-      </div>
-      <div class="inv-divider"></div>
-      <div class="inv-parties">
-        <div>
-          <div class="inv-party-label">Bill To</div>
-          <div class="inv-party-name">${s.client}</div>
-          <div class="inv-party-detail">${s.phone}</div>
-        </div>
-        <div>
-          <div class="inv-party-label">Handled By</div>
-          <div class="inv-party-name">${s.cashier}</div>
-          <div class="inv-party-detail">Payment: ${methodBadge(s.method)}</div>
-        </div>
-      </div>
-      <table class="inv-table">
-        <thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th><th style="text-align:right;">Subtotal</th></tr></thead>
-        <tbody>
-          ${s.items.map(i => `<tr>
-            <td>${i.name}</td>
-            <td>${i.qty}</td>
-            <td>${fmtRWF(i.price)}</td>
-            <td style="text-align:right;font-weight:600;">${fmtRWF(i.qty * i.price)}</td>
-          </tr>`).join('')}
-        </tbody>
-      </table>
-      <div class="inv-totals">
-        <div class="inv-total-row"><span>Subtotal</span><span>${fmtRWF(s.amount)}</span></div>
-        <div class="inv-total-row"><span>Discount</span><span style="color:var(--red);">- ${fmtRWF(s.disc)}</span></div>
-        <div class="inv-total-row final"><span>Total Due</span><span>${fmtRWF(s.final)}</span></div>
-      </div>
-      <div class="inv-status-bar">
-        <span style="font-size:13px;color:var(--muted);">Payment Status</span>
-        <span style="font-weight:700;color:${statusColor[s.status] || 'var(--text)'};">${s.status}</span>
-      </div>`;
-      document.getElementById('invoiceModal').classList.add('open');
+      fetch(`../backend/api.php/sales?id=${id}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            const s = {
+              id: data.sale.sale_id,
+              inv: data.sale.invoice_no,
+              client: data.sale.client_name || 'Guest',
+              phone: data.sale.phone_number || '',
+              amount: parseFloat(data.sale.total_amount),
+              disc: parseFloat(data.sale.discount),
+              final: parseFloat(data.sale.final_amount),
+              method: data.sale.payment_method,
+              date: data.sale.sale_date.slice(0, 10),
+              status: data.sale.payment_status || 'Paid',
+              cashier: data.sale.user_name || 'System',
+              items: data.sale.details.map(d => ({
+                name: d.product_name || d.service_name,
+                qty: d.quantity,
+                price: d.unit_price
+              }))
+            };
+            
+            document.getElementById('invModalTitle').textContent = `Invoice #${s.inv}`;
+            const statusColor = { Paid: 'var(--green)', Pending: 'var(--amber)', Failed: 'var(--red)' };
+            document.getElementById('invoiceContent').innerHTML = `
+            <div class="inv-header">
+              <div>
+                <div class="inv-logo">Smart<span>Biz</span></div>
+                <div style="font-size:12px;color:var(--muted);margin-top:3px;">Karongi, Western Province, Rwanda</div>
+              </div>
+              <div class="inv-meta">
+                <div class="inv-no">#${s.inv}</div>
+                <div class="inv-date">Issued: ${s.date}</div>
+                <div style="margin-top:6px;">${statusBadge(s.status)}</div>
+              </div>
+            </div>
+            <div class="inv-divider"></div>
+            <div class="inv-parties">
+              <div>
+                <div class="inv-party-label">Bill To</div>
+                <div class="inv-party-name">${s.client}</div>
+                <div class="inv-party-detail">${s.phone}</div>
+              </div>
+              <div>
+                <div class="inv-party-label">Handled By</div>
+                <div class="inv-party-name">${s.cashier}</div>
+                <div class="inv-party-detail">Payment: ${methodBadge(s.method)}</div>
+              </div>
+            </div>
+            <table class="inv-table">
+              <thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th><th style="text-align:right;">Subtotal</th></tr></thead>
+              <tbody>
+                ${s.items.map(i => `<tr>
+                  <td>${i.name}</td>
+                  <td>${i.qty}</td>
+                  <td>${fmtRWF(i.price)}</td>
+                  <td style="text-align:right;font-weight:600;">${fmtRWF(i.qty * i.price)}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+            <div class="inv-totals">
+              <div class="inv-total-row"><span>Subtotal</span><span>${fmtRWF(s.amount)}</span></div>
+              <div class="inv-total-row"><span>Discount</span><span style="color:var(--red);">- ${fmtRWF(s.disc)}</span></div>
+              <div class="inv-total-row final"><span>Total Due</span><span>${fmtRWF(s.final)}</span></div>
+            </div>
+            <div class="inv-status-bar">
+              <span style="font-size:13px;color:var(--muted);">Payment Status</span>
+              <span style="font-weight:700;color:${statusColor[s.status] || 'var(--text)'};">${s.status}</span>
+            </div>`;
+            document.getElementById('invoiceModal').classList.add('open');
+          }
+        });
     }
 
     function closeInvoice() { document.getElementById('invoiceModal').classList.remove('open'); }
 
-    /* ── Delete ── */
+    /* â”€â”€ Delete â”€â”€ */
     function openConfirm(id) {
       deleteId = id;
       document.getElementById('delInvNo').textContent = '#' + sales.find(x => x.id === id).inv;
       document.getElementById('confirmDel').classList.add('open');
     }
     function closeConfirm() { document.getElementById('confirmDel').classList.remove('open'); deleteId = null; }
-    function doDelete() { sales = sales.filter(x => x.id !== deleteId); closeConfirm(); filterSales(); }
+    function doDelete() { 
+      fetch(`../backend/api.php/sales?id=${deleteId}`, { method: 'DELETE' })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            showNotification('Success', 'Sale deleted', 'success');
+            closeConfirm();
+            loadSales();
+          } else {
+            showNotification('Error', data.message, 'error');
+          }
+        });
+    }
 
-    function openNewSale() { window.location.href = 'admin-record-sale.html'; }
+    function openNewSale() { window.location.href = 'cashier-record-sale.php'; }
 
     function toggleMobileMenu() {
       const sb = document.getElementById('sidebar');
@@ -1783,9 +1850,10 @@
         document.getElementById('sidebar').classList.add('col');
         document.body.classList.add('col-mode');
       }
-      renderSales(sales);
+      loadSales();
     });
   </script>
+  <script src="../js/notifications.js"></script>
 </body>
 
 </html>

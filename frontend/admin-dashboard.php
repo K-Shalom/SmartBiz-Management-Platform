@@ -1,3 +1,7 @@
+<?php
+require_once '../backend/session.php';
+checkSession('ADMIN');
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,7 +9,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmartBiz — Admin Dashboard</title>
-  <link rel="stylesheet" href="css/notifications.css">
+  <link rel="stylesheet" href="../css/notifications.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
     rel="stylesheet" />
   <link
@@ -1099,43 +1103,43 @@
 
     <nav class="sb-nav">
       <div class="nav-lbl">Overview</div>
-      <a class="nav-a active" href="admin-dashboard.html" data-tip="Dashboard">
+      <a class="nav-a active" href="admin-dashboard.php" data-tip="Dashboard">
         <i class="bi bi-grid-1x2-fill"></i><span class="lbl">Dashboard</span>
       </a>
 
       <div class="nav-lbl">Management</div>
-      <a class="nav-a" href="products.html" data-tip="Products">
+      <a class="nav-a" href="products.php" data-tip="Products">
         <i class="bi bi-box-seam-fill"></i><span class="lbl">Products</span><span class="nbadge">12</span>
       </a>
-      <a class="nav-a" href="services.html" data-tip="Services">
+      <a class="nav-a" href="services.php" data-tip="Services">
         <i class="bi bi-wrench-adjustable-circle-fill"></i><span class="lbl">Services</span>
       </a>
-      <a class="nav-a" href="users.html" data-tip="Users">
+      <a class="nav-a" href="users.php" data-tip="Users">
         <i class="bi bi-people-fill"></i><span class="lbl">Users</span>
       </a>
-      <a class="nav-a" href="clients.html" data-tip="Clients">
+      <a class="nav-a" href="clients.php" data-tip="Clients">
         <i class="bi bi-person-lines-fill"></i><span class="lbl">Clients</span>
       </a>
 
       <div class="nav-lbl">Finance</div>
-      <a class="nav-a" href="sales.html" data-tip="Sales">
+      <a class="nav-a" href="sales.php" data-tip="Sales">
         <i class="bi bi-cart-fill"></i><span class="lbl">Sales</span>
       </a>
-      <a class="nav-a" href="expenses.html" data-tip="Expenses">
+      <a class="nav-a" href="expenses.php" data-tip="Expenses">
         <i class="bi bi-wallet2"></i><span class="lbl">Expenses</span>
       </a>
-      <a class="nav-a" href="profit-loss.html" data-tip="Profit &amp; Loss">
+      <a class="nav-a" href="profit-loss.php" data-tip="Profit &amp; Loss">
         <i class="bi bi-graph-up-arrow"></i><span class="lbl">Profit &amp; Loss</span>
       </a>
 
       <div class="nav-lbl">Reports</div>
-      <a class="nav-a" href="reports.html" data-tip="Reports">
+      <a class="nav-a" href="reports.php" data-tip="Reports">
         <i class="bi bi-file-earmark-bar-graph-fill"></i><span class="lbl">Reports</span>
       </a>
     </nav>
 
     <div class="sb-footer">
-      <a href="index.html" class="user-row">
+      <a href="logout.php" class="user-row">
         <div class="avatar">SK</div>
         <div class="user-inf">
           <div class="u-name">Shalom K.</div>
@@ -1158,7 +1162,7 @@
         </div>
         <div>
           <h1>Dashboard</h1>
-          <p>Monday, 23 February 2026</p>
+          <p id="currentDate"></p>
         </div>
       </div>
       <div class="top-right">
@@ -1180,7 +1184,7 @@
             </div>
           </div>
         </div>
-        <a href="settings.html" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
+        <a href="settings.php" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
         <div class="icon-btn" onclick="toggleTheme()" title="Toggle Theme"><i class="bi bi-moon-stars"
             id="themeIcon"></i>
         </div>
@@ -1193,12 +1197,12 @@
       <!-- Page header -->
       <div class="page-head">
         <div>
-          <h2>Good morning, Shalom 👋</h2>
+          <h2 id="greeting">Good morning, Shalom 👋</h2>
           <p>Here's what's happening with your business today.</p>
         </div>
         <div style="display:flex;gap:8px;">
           <button class="btn btn-ghost"><i class="bi bi-download"></i> Export</button>
-          <button class="btn btn-primary" onclick="location.href='admin-record-sale.html'"><i class="bi bi-plus-lg"></i>
+          <button class="btn btn-primary" onclick="location.href='admin-record-sale.php'"><i class="bi bi-plus-lg"></i>
             New Sale</button>
         </div>
       </div>
@@ -1208,36 +1212,36 @@
         <div class="stat-card sc-green" style="animation-delay:.04s">
           <div class="stat-top">
             <div class="stat-icon si-green"><i class="bi bi-cart-check-fill"></i></div>
-            <span class="trend trend-up"><i class="bi bi-arrow-up"></i>12%</span>
+            <span class="trend trend-up"><i class="bi bi-arrow-up"></i>—</span>
           </div>
-          <div class="stat-val">RWF 1,240,500</div>
-          <div class="stat-lbl">Total Sales this month</div>
+          <div class="stat-val" id="statRevenue">RWF 0</div>
+          <div class="stat-lbl">Total Sales (Live)</div>
         </div>
 
         <div class="stat-card sc-red" style="animation-delay:.08s">
           <div class="stat-top">
             <div class="stat-icon si-red"><i class="bi bi-wallet2"></i></div>
-            <span class="trend trend-dn"><i class="bi bi-arrow-up"></i>3%</span>
+            <span class="trend trend-dn"><i class="bi bi-arrow-up"></i>—</span>
           </div>
-          <div class="stat-val">RWF 380,000</div>
+          <div class="stat-val" id="statExpenses">RWF 0</div>
           <div class="stat-lbl">Total Expenses</div>
         </div>
 
         <div class="stat-card sc-blue" style="animation-delay:.12s">
           <div class="stat-top">
             <div class="stat-icon si-blue"><i class="bi bi-graph-up-arrow"></i></div>
-            <span class="trend trend-up"><i class="bi bi-arrow-up"></i>18%</span>
+            <span class="trend trend-up"><i class="bi bi-arrow-up"></i>—</span>
           </div>
-          <div class="stat-val">RWF 860,500</div>
+          <div class="stat-val" id="statProfit">RWF 0</div>
           <div class="stat-lbl">Net Profit</div>
         </div>
 
         <div class="stat-card sc-amber" style="animation-delay:.16s">
           <div class="stat-top">
             <div class="stat-icon si-amber"><i class="bi bi-box-seam-fill"></i></div>
-            <span class="trend trend-up"><i class="bi bi-arrow-up"></i>+4</span>
+            <span class="trend trend-up"><i class="bi bi-arrow-up"></i>—</span>
           </div>
-          <div class="stat-val">142</div>
+          <div class="stat-val" id="statStock">0</div>
           <div class="stat-lbl">Products in Stock</div>
         </div>
       </div>
@@ -1249,7 +1253,7 @@
         <div class="panel">
           <div class="panel-head">
             <span class="panel-title">Recent Sales</span>
-            <a href="sales.html" class="panel-link">View all <i class="bi bi-arrow-right"></i></a>
+            <a href="sales.php" class="panel-link">View all <i class="bi bi-arrow-right"></i></a>
           </div>
           <div class="tbl-wrap">
             <table>
@@ -1263,47 +1267,8 @@
                   <th></th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td class="td-inv">#INV-0041</td>
-                  <td>Jean Bosco</td>
-                  <td class="td-amt-g">RWF 45,000</td>
-                  <td><span class="badge b-blue">MOMO</span></td>
-                  <td><span class="badge b-green">Paid</span></td>
-                  <td><a href="#" style="color:var(--muted);font-size:16px;"><i class="bi bi-three-dots"></i></a></td>
-                </tr>
-                <tr>
-                  <td class="td-inv">#INV-0040</td>
-                  <td>Amina Uwera</td>
-                  <td class="td-amt-g">RWF 120,000</td>
-                  <td><span class="badge b-green">CASH</span></td>
-                  <td><span class="badge b-green">Paid</span></td>
-                  <td><a href="#" style="color:var(--muted);font-size:16px;"><i class="bi bi-three-dots"></i></a></td>
-                </tr>
-                <tr>
-                  <td class="td-inv">#INV-0039</td>
-                  <td>Patrick Nkurunziza</td>
-                  <td class="td-amt-a">RWF 67,500</td>
-                  <td><span class="badge b-blue">BANK</span></td>
-                  <td><span class="badge b-amber">Pending</span></td>
-                  <td><a href="#" style="color:var(--muted);font-size:16px;"><i class="bi bi-three-dots"></i></a></td>
-                </tr>
-                <tr>
-                  <td class="td-inv">#INV-0038</td>
-                  <td>Grace Mutoni</td>
-                  <td class="td-amt-g">RWF 32,000</td>
-                  <td><span class="badge b-blue">MOMO</span></td>
-                  <td><span class="badge b-green">Paid</span></td>
-                  <td><a href="#" style="color:var(--muted);font-size:16px;"><i class="bi bi-three-dots"></i></a></td>
-                </tr>
-                <tr>
-                  <td class="td-inv">#INV-0037</td>
-                  <td>Eric Habimana</td>
-                  <td class="td-amt-r">RWF 88,000</td>
-                  <td><span class="badge b-green">CASH</span></td>
-                  <td><span class="badge b-red">Failed</span></td>
-                  <td><a href="#" style="color:var(--muted);font-size:16px;"><i class="bi bi-three-dots"></i></a></td>
-                </tr>
+              <tbody id="recentSalesBody">
+                <tr><td colspan="6" style="text-align:center;padding:20px;">Loading...</td></tr>
               </tbody>
             </table>
           </div>
@@ -1318,19 +1283,19 @@
               <span class="panel-title">Quick Actions</span>
             </div>
             <div class="quick-grid">
-              <a href="admin-record-sale.html" class="qa-btn">
+              <a href="admin-record-sale.php" class="qa-btn">
                 <i class="bi bi-cart-plus-fill qa-icon"></i>
                 <span class="qa-lbl">New Sale</span>
               </a>
-              <a href="products.html" class="qa-btn">
+              <a href="products.php" class="qa-btn">
                 <i class="bi bi-plus-circle-fill qa-icon"></i>
                 <span class="qa-lbl">Add Product</span>
               </a>
-              <a href="expenses.html" class="qa-btn">
+              <a href="expenses.php" class="qa-btn">
                 <i class="bi bi-wallet-fill qa-icon"></i>
                 <span class="qa-lbl">Add Expense</span>
               </a>
-              <a href="reports.html" class="qa-btn">
+              <a href="reports.php" class="qa-btn">
                 <i class="bi bi-file-earmark-arrow-down-fill qa-icon"></i>
                 <span class="qa-lbl">Get Report</span>
               </a>
@@ -1346,28 +1311,28 @@
               <div class="profit-item">
                 <div class="profit-head">
                   <span>Sales Revenue</span>
-                  <span style="color:var(--green)">RWF 1,240,500</span>
+                  <span style="color:var(--green)" id="rowRev">RWF 0</span>
                 </div>
                 <div class="bar-track">
-                  <div class="bar-fill bf-green" style="width:100%"></div>
+                  <div class="bar-fill bf-green" id="barRev" style="width:0%"></div>
                 </div>
               </div>
               <div class="profit-item">
                 <div class="profit-head">
                   <span>Expenses</span>
-                  <span style="color:var(--red)">RWF 380,000</span>
+                  <span style="color:var(--red)" id="rowExp">RWF 0</span>
                 </div>
                 <div class="bar-track">
-                  <div class="bar-fill bf-red" style="width:30%"></div>
+                  <div class="bar-fill bf-red" id="barExp" style="width:0%"></div>
                 </div>
               </div>
               <div class="profit-item">
                 <div class="profit-head">
                   <span>Net Profit</span>
-                  <span style="color:var(--blue)">RWF 860,500</span>
+                  <span style="color:var(--blue)" id="rowProfit">RWF 0</span>
                 </div>
                 <div class="bar-track">
-                  <div class="bar-fill bf-blue" style="width:69%"></div>
+                  <div class="bar-fill bf-blue" id="barProfit" style="width:0%"></div>
                 </div>
               </div>
             </div>
@@ -1380,48 +1345,17 @@
       <div class="panel" style="animation-delay:.4s">
         <div class="panel-head">
           <span class="panel-title">Activity Log</span>
-          <a href="reports.html" class="panel-link">See all <i class="bi bi-arrow-right"></i></a>
+          <a href="reports.php" class="panel-link">See all <i class="bi bi-arrow-right"></i></a>
         </div>
-        <div>
-          <div class="activity-item">
-            <div class="act-dot ad-green"><i class="bi bi-cart-check"></i></div>
-            <div class="act-body">
-              <div class="act-text">New sale recorded — <strong>RWF 45,000</strong> from Jean Bosco</div>
-              <div class="act-time">2 minutes ago · Cashier: Alice M.</div>
-            </div>
-            <span class="badge b-green">Sale</span>
-          </div>
-          <div class="activity-item">
-            <div class="act-dot ad-blue"><i class="bi bi-person-plus"></i></div>
-            <div class="act-body">
-              <div class="act-text">New cashier account created for <strong>Alice Mukamana</strong></div>
-              <div class="act-time">1 hour ago · Admin: Shalom K.</div>
-            </div>
-            <span class="badge b-blue">User</span>
-          </div>
-          <div class="activity-item">
-            <div class="act-dot ad-red"><i class="bi bi-wallet2"></i></div>
-            <div class="act-body">
-              <div class="act-text">Expense recorded — <strong>Electricity bill RWF 18,000</strong></div>
-              <div class="act-time">3 hours ago · Shalom K.</div>
-            </div>
-            <span class="badge b-red">Expense</span>
-          </div>
-          <div class="activity-item">
-            <div class="act-dot ad-amber"><i class="bi bi-box-seam"></i></div>
-            <div class="act-body">
-              <div class="act-text">Stock updated — <strong>Laptop HP 15</strong> quantity set to 8</div>
-              <div class="act-time">Yesterday at 16:42 · Admin</div>
-            </div>
-            <span class="badge b-amber">Stock</span>
-          </div>
+        <div id="activityLogBody">
+          <div style="text-align:center;padding:20px;color:var(--muted);">Loading activities...</div>
         </div>
       </div>
 
     </div><!-- /content -->
   </div><!-- /main -->
 
-  <script src="js/notifications.js"></script>
+  <script src="../js/notifications.js"></script>
   <script>
     function toggleTheme() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -1456,12 +1390,125 @@
         document.body.classList.add('col-mode');
       }
     });
+    function loadDashboard() {
+      fetch('../backend/api.php/dashboard')
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            const d = data.data;
+            const stats = d.stats;
+            const fmt = n => 'RWF ' + Number(n).toLocaleString();
+            
+            document.getElementById('statRevenue').textContent = fmt(stats.total_revenue);
+            document.getElementById('statExpenses').textContent = fmt(stats.total_expenses_amount);
+            document.getElementById('statProfit').textContent = fmt(stats.profit);
+            document.getElementById('statStock').textContent = stats.total_stock;
+
+            // Breakdown
+            document.getElementById('rowRev').textContent = fmt(stats.total_revenue);
+            document.getElementById('rowExp').textContent = fmt(stats.total_expenses_amount);
+            document.getElementById('rowProfit').textContent = fmt(stats.profit);
+            
+            const max = Math.max(stats.total_revenue, stats.total_expenses_amount, stats.profit, 1);
+            document.getElementById('barRev').style.width = (stats.total_revenue / max * 100) + '%';
+            document.getElementById('barExp').style.width = (stats.total_expenses_amount / max * 100) + '%';
+            document.getElementById('barProfit').style.width = (stats.profit / max * 100) + '%';
+
+            // Recent Sales
+            const rsBody = document.getElementById('recentSalesBody');
+            if (d.recent_sales.length === 0) {
+              rsBody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:20px;">No recent sales</td></tr>';
+            } else {
+              rsBody.innerHTML = d.recent_sales.map(s => `
+                <tr>
+                  <td class="td-inv">#${s.invoice_no}</td>
+                  <td>${s.client_name || 'Guest'}</td>
+                  <td class="td-amt-g">${fmt(s.final_amount)}</td>
+                  <td><span class="badge b-blue">MOMO</span></td>
+                  <td><span class="badge b-green">Paid</span></td>
+                  <td><a href="#" style="color:var(--muted);font-size:16px;"><i class="bi bi-three-dots"></i></a></td>
+                </tr>
+              `).join('');
+            }
+
+            // Activity Log (Reuse recent sales and expenses for demo)
+            const actBody = document.getElementById('activityLogBody');
+            let acts = [];
+            d.recent_sales.forEach(s => acts.push({ type: 'Sale', text: `New sale recorded — <strong>${fmt(s.final_amount)}</strong> from ${s.client_name || 'Guest'}`, time: s.sale_date, icon: 'cart-check', color: 'green' }));
+            d.recent_expenses.forEach(e => acts.push({ type: 'Expense', text: `Expense recorded — <strong>${e.expense_name} ${fmt(e.amount)}</strong>`, time: e.expense_date, icon: 'wallet2', color: 'red' }));
+            
+            acts.sort((a,b) => new RegExp(b.time).test(a.time) ? 1 : -1); // Simple sort
+            
+            if (acts.length === 0) {
+              actBody.innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted);">No recent activities</div>';
+            } else {
+              actBody.innerHTML = acts.slice(0, 5).map(a => `
+                <div class="activity-item">
+                  <div class="act-dot ad-${a.color}"><i class="bi bi-${a.icon}"></i></div>
+                  <div class="act-body">
+                    <div class="act-text">${a.text}</div>
+                    <div class="act-time">${a.time}</div>
+                  </div>
+                  <span class="badge b-${a.color}">${a.type}</span>
+                </div>
+              `).join('');
+            }
+          }
+        });
+    }
+
     function toggleMobileMenu() {
       const sb = document.getElementById('sidebar');
       const backdrop = document.getElementById('sbBackdrop');
       sb.classList.toggle('mob-open');
       backdrop.classList.toggle('show');
     }
+
+    // Update greeting based on time of day
+    function updateGreeting() {
+      const now = new Date();
+      const hour = now.getHours();
+      const greetingEl = document.getElementById('greeting');
+      
+      let greeting;
+      if (hour < 12) {
+        greeting = 'Good morning';
+      } else if (hour < 17) {
+        greeting = 'Good afternoon';
+      } else {
+        greeting = 'Good evening';
+      }
+      
+      if (greetingEl) {
+        greetingEl.textContent = `${greeting}, Shalom 👋`;
+      }
+    }
+
+    // Update current date
+    function updateCurrentDate() {
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const dateStr = now.toLocaleDateString('en-US', options);
+      const dateEl = document.getElementById('currentDate');
+      
+      if (dateEl) {
+        dateEl.textContent = dateStr;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Update greeting and date immediately
+      updateGreeting();
+      updateCurrentDate();
+      
+      // Update greeting every minute
+      setInterval(updateGreeting, 60000);
+      
+      // Update date at midnight
+      setInterval(updateCurrentDate, 60000);
+      
+      loadDashboard();
+    });
   </script>
 </body>
 

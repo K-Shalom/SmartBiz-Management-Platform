@@ -8,7 +8,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
     rel="stylesheet" />
   <link rel="stylesheet" />
-  <link rel="stylesheet" href="css/notifications.css">
+  <link rel="stylesheet" href="../css/notifications.css">
   <style>
     :root {
       --sb-bg: var(--card);
@@ -1070,30 +1070,30 @@
     </div>
     <nav class="sb-nav">
       <div class="nav-lbl">Overview</div>
-      <a class="nav-a" href="admin-dashboard.html" data-tip="Dashboard"><i class="bi bi-grid-1x2-fill"></i><span
+      <a class="nav-a" href="admin-dashboard.php" data-tip="Dashboard"><i class="bi bi-grid-1x2-fill"></i><span
           class="lbl">Dashboard</span></a>
       <div class="nav-lbl">Management</div>
-      <a class="nav-a" href="products.html" data-tip="Products"><i class="bi bi-box-seam-fill"></i><span
+      <a class="nav-a" href="products.php" data-tip="Products"><i class="bi bi-box-seam-fill"></i><span
           class="lbl">Products</span><span class="nbadge">12</span></a>
-      <a class="nav-a" href="services.html" data-tip="Services"><i class="bi bi-wrench-adjustable-circle-fill"></i><span
+      <a class="nav-a" href="services.php" data-tip="Services"><i class="bi bi-wrench-adjustable-circle-fill"></i><span
           class="lbl">Services</span></a>
-      <a class="nav-a" href="users.html" data-tip="Users"><i class="bi bi-people-fill"></i><span
+      <a class="nav-a" href="users.php" data-tip="Users"><i class="bi bi-people-fill"></i><span
           class="lbl">Users</span></a>
-      <a class="nav-a" href="clients.html" data-tip="Clients"><i class="bi bi-person-lines-fill"></i><span
+      <a class="nav-a" href="clients.php" data-tip="Clients"><i class="bi bi-person-lines-fill"></i><span
           class="lbl">Clients</span></a>
       <div class="nav-lbl">Finance</div>
-      <a class="nav-a" href="sales.html" data-tip="Sales"><i class="bi bi-cart-fill"></i><span
+      <a class="nav-a" href="sales.php" data-tip="Sales"><i class="bi bi-cart-fill"></i><span
           class="lbl">Sales</span></a>
-      <a class="nav-a" href="expenses.html" data-tip="Expenses"><i class="bi bi-wallet2"></i><span
+      <a class="nav-a" href="expenses.php" data-tip="Expenses"><i class="bi bi-wallet2"></i><span
           class="lbl">Expenses</span></a>
-      <a class="nav-a active" href="profit-loss.html" data-tip="Profit & Loss"><i class="bi bi-graph-up-arrow"></i><span
+      <a class="nav-a active" href="profit-loss.php" data-tip="Profit & Loss"><i class="bi bi-graph-up-arrow"></i><span
           class="lbl">Profit & Loss</span></a>
       <div class="nav-lbl">Reports</div>
-      <a class="nav-a" href="reports.html" data-tip="Reports"><i class="bi bi-file-earmark-bar-graph-fill"></i><span
+      <a class="nav-a" href="reports.php" data-tip="Reports"><i class="bi bi-file-earmark-bar-graph-fill"></i><span
           class="lbl">Reports</span></a>
     </nav>
     <div class="sb-footer">
-      <a href="index.html" class="user-row">
+      <a href="logout.php" class="user-row">
         <div class="avatar">SK</div>
         <div class="user-inf">
           <div class="u-name">Shalom K.</div>
@@ -1136,7 +1136,7 @@
             </div>
           </div>
         </div>
-        <a href="settings.html" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
+        <a href="settings.php" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
         <div class="icon-btn" onclick="toggleTheme()" title="Toggle Theme"><i class="bi bi-moon-stars"
             id="themeIcon"></i></div>
       </div>
@@ -1155,7 +1155,7 @@
             <button class="ptab" onclick="setPeriod('yearly',this)">Yearly</button>
           </div>
           <button class="btn btn-ghost"><i class="bi bi-download"></i> Export</button>
-          <a href="reports.html" class="btn btn-primary"><i class="bi bi-file-earmark-bar-graph-fill"></i> Generate
+          <a href="reports.php" class="btn btn-primary"><i class="bi bi-file-earmark-bar-graph-fill"></i> Generate
             Report</a>
         </div>
       </div>
@@ -1167,7 +1167,7 @@
             <div class="kpi-icon ki-g"><i class="bi bi-graph-up-arrow"></i></div>
             <span class="kpi-badge kb-up"><i class="bi bi-arrow-up"></i> 14%</span>
           </div>
-          <div class="kpi-val" style="color:var(--green);">RWF 1,240,500</div>
+          <div class="kpi-val" style="color:var(--green);">RWF 0</div>
           <div class="kpi-lbl">Total Revenue</div>
           <div class="kpi-sub">vs RWF 1,088,000 last period</div>
           <div class="kpi-bar" style="background:linear-gradient(90deg,var(--green),var(--green-l));"></div>
@@ -1177,7 +1177,7 @@
             <div class="kpi-icon ki-r"><i class="bi bi-wallet2"></i></div>
             <span class="kpi-badge kb-dn"><i class="bi bi-arrow-up"></i> 8%</span>
           </div>
-          <div class="kpi-val" style="color:var(--red);">RWF 380,000</div>
+          <div class="kpi-val" style="color:var(--red);">RWF 0</div>
           <div class="kpi-lbl">Total Expenses</div>
           <div class="kpi-sub">vs RWF 352,000 last period</div>
           <div class="kpi-bar" style="background:linear-gradient(90deg,var(--red),var(--red-l));"></div>
@@ -1187,9 +1187,9 @@
             <div class="kpi-icon ki-b"><i class="bi bi-cash-stack"></i></div>
             <span class="kpi-badge kb-up"><i class="bi bi-arrow-up"></i> 18%</span>
           </div>
-          <div class="kpi-val" style="color:var(--blue);">RWF 860,500</div>
+          <div class="kpi-val" style="color:var(--blue);">RWF 0</div>
           <div class="kpi-lbl">Net Profit</div>
-          <div class="kpi-sub">Profit margin: <strong style="color:var(--blue);">69.4%</strong></div>
+          <div class="kpi-sub">Profit margin: <strong style="color:var(--blue);">0%</strong></div>
           <div class="kpi-bar" style="background:linear-gradient(90deg,var(--blue),var(--blue-l));"></div>
         </div>
       </div>
@@ -1227,24 +1227,24 @@
                 stroke-dashoffset="96" stroke-linecap="round" transform="rotate(-90 60 60)"
                 style="transition:stroke-dashoffset 1s ease;" />
               <text x="60" y="56" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="18"
-                fill="var(--text)">69.4%</text>
+                fill="var(--text)">0%</text>
               <text x="60" y="72" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9"
                 fill="var(--muted)">Net Margin</text>
             </svg>
             <div style="margin-top:8px;text-align:center;">
               <div style="font-size:12px;color:var(--muted);">For every RWF 100 earned</div>
-              <div style="font-size:14px;font-weight:700;color:var(--blue);margin-top:3px;">RWF 69.4 is profit</div>
+              <div style="font-size:14px;font-weight:700;color:var(--blue);margin-top:3px;">RWF 0 is profit</div>
             </div>
             <div style="margin-top:16px;width:100%;display:flex;flex-direction:column;gap:8px;padding:0 8px;">
               <div style="display:flex;justify-content:space-between;font-size:12.5px;">
                 <span style="color:var(--muted);">Gross Profit Rate</span><strong
-                  style="color:var(--green);">74.1%</strong>
+                  style="color:var(--green);">0%</strong>
               </div>
               <div style="display:flex;justify-content:space-between;font-size:12.5px;">
-                <span style="color:var(--muted);">Expense Ratio</span><strong style="color:var(--red);">30.6%</strong>
+                <span style="color:var(--muted);">Expense Ratio</span><strong style="color:var(--red);">0%</strong>
               </div>
               <div style="display:flex;justify-content:space-between;font-size:12.5px;">
-                <span style="color:var(--muted);">YTD Growth</span><strong style="color:var(--blue);">+18%</strong>
+                <span style="color:var(--muted);">YTD Growth</span><strong style="color:var(--blue);">0%</strong>
               </div>
             </div>
           </div>
@@ -1261,31 +1261,23 @@
       <div class="statement">
         <div class="stmt-row" style="background:var(--green-l);">
           <span class="stmt-label" style="font-weight:700;color:var(--green-d);">REVENUE</span>
-          <span class="stmt-val sv-g">RWF 1,240,500</span>
+          <span class="stmt-val sv-g">RWF 0</span>
         </div>
-        <div class="stmt-row"><span class="stmt-label cat">Product Sales</span><span class="stmt-val sv-g">RWF
-            1,100,000</span></div>
-        <div class="stmt-row"><span class="stmt-label cat">Service Revenue</span><span class="stmt-val sv-g">RWF
-            140,500</span></div>
+        <div class="stmt-row"><span class="stmt-label cat">Product Sales</span><span class="stmt-val sv-g">RWF 0</span></div>
+        <div class="stmt-row"><span class="stmt-label cat">Service Revenue</span><span class="stmt-val sv-g">RWF 0</span></div>
         <div class="stmt-row" style="background:var(--red-l);">
           <span class="stmt-label" style="font-weight:700;color:var(--red);">EXPENSES</span>
-          <span class="stmt-val sv-r">RWF 380,000</span>
+          <span class="stmt-val sv-r">RWF 0</span>
         </div>
-        <div class="stmt-row"><span class="stmt-label cat">Rent</span><span class="stmt-val sv-r">RWF 120,000</span>
-        </div>
-        <div class="stmt-row"><span class="stmt-label cat">Salaries</span><span class="stmt-val sv-r">RWF 80,000</span>
-        </div>
-        <div class="stmt-row"><span class="stmt-label cat">Utilities</span><span class="stmt-val sv-r">RWF 64,500</span>
-        </div>
-        <div class="stmt-row"><span class="stmt-label cat">Supplies</span><span class="stmt-val sv-r">RWF 18,500</span>
-        </div>
-        <div class="stmt-row"><span class="stmt-label cat">Transport</span><span class="stmt-val sv-r">RWF 23,000</span>
-        </div>
-        <div class="stmt-row"><span class="stmt-label cat">Other</span><span class="stmt-val sv-r">RWF 74,000</span>
-        </div>
+        <div class="stmt-row"><span class="stmt-label cat">Rent</span><span class="stmt-val sv-r">RWF 0</span></div>
+        <div class="stmt-row"><span class="stmt-label cat">Salaries</span><span class="stmt-val sv-r">RWF 0</span></div>
+        <div class="stmt-row"><span class="stmt-label cat">Utilities</span><span class="stmt-val sv-r">RWF 0</span></div>
+        <div class="stmt-row"><span class="stmt-label cat">Supplies</span><span class="stmt-val sv-r">RWF 0</span></div>
+        <div class="stmt-row"><span class="stmt-label cat">Transport</span><span class="stmt-val sv-r">RWF 0</span></div>
+        <div class="stmt-row"><span class="stmt-label cat">Other</span><span class="stmt-val sv-r">RWF 0</span></div>
         <div class="stmt-row total">
           <span class="stmt-label" style="font-weight:700;font-size:15px;">NET PROFIT</span>
-          <span class="stmt-val sv-b" style="font-size:18px;">RWF 860,500</span>
+          <span class="stmt-val sv-b" style="font-size:18px;">RWF 0</span>
         </div>
       </div>
 
@@ -1293,7 +1285,7 @@
       <div class="panel">
         <div class="panel-head">
           <span class="panel-title">Monthly Breakdown — 2026</span>
-          <a href="reports.html" class="btn btn-sm btn-ghost">Full Report →</a>
+          <a href="reports.php" class="btn btn-sm btn-ghost">Full Report →</a>
         </div>
         <div style="overflow-x:auto;">
           <table class="mtable" id="monthTable"></table>
@@ -1303,8 +1295,212 @@
     </div>
   </div>
 
-  <script src="js/notifications.js"></script>
+  <script src="../js/notifications.js"></script>
   <script>
+    // API endpoint for fetching profit & loss data
+    const API_BASE = '../backend/api.php';
+    
+    // Current data state
+    let profitLossData = {
+      kpi: {
+        revenue: { value: 0, previous: 0, change: 0 },
+        expenses: { value: 0, previous: 0, change: 0 },
+        profit: { value: 0, previous: 0, change: 0, margin: 0 }
+      },
+      chart_data: [],
+      monthly_data: [],
+      period: 'quarterly'
+    };
+    
+    // Fetch profit & loss data from database
+    async function fetchProfitLossData(period = 'quarterly') {
+      try {
+        const response = await fetch(`${API_BASE}/profit_loss?period=${period}`);
+        const result = await response.json();
+        
+        if (result.success) {
+          profitLossData = result.data;
+          profitLossData.period = period;
+          updateUI();
+        } else {
+          console.error('Failed to fetch data:', result.message);
+          // Fallback to static data if API fails
+          useStaticData();
+        }
+      } catch (error) {
+        console.error('Error fetching profit & loss data:', error);
+        // Fallback to static data if API fails
+        useStaticData();
+      }
+    }
+    
+    // Show empty state when no data available
+    function useStaticData() {
+      profitLossData = {
+        kpi: {
+          revenue: { value: 0, previous: 0, change: 0 },
+          expenses: { value: 0, previous: 0, change: 0 },
+          profit: { value: 0, previous: 0, change: 0, margin: 0 }
+        },
+        chart_data: [],
+        monthly_data: [],
+        period: 'quarterly'
+      };
+      updateUI();
+    }
+    
+    // Update UI with fetched data
+    function updateUI() {
+      updateKPICards();
+      updateChart();
+      updateMonthlyTable();
+      updateStatement();
+      updateProfitMargin();
+    }
+    
+    // Update KPI cards
+    function updateKPICards() {
+      const kpi = profitLossData.kpi;
+      
+      // Revenue KPI
+      const revenueEl = document.querySelector('.kpi:nth-child(1) .kpi-val');
+      const revenueChangeEl = document.querySelector('.kpi:nth-child(1) .kpi-badge');
+      const revenueSubEl = document.querySelector('.kpi:nth-child(1) .kpi-sub');
+      
+      if (revenueEl) revenueEl.textContent = `RWF ${kpi.revenue.value.toLocaleString()}`;
+      if (revenueChangeEl) {
+        const isPositive = kpi.revenue.change >= 0;
+        revenueChangeEl.className = `kpi-badge ${isPositive ? 'kb-up' : 'kb-dn'}`;
+        revenueChangeEl.innerHTML = `<i class="bi bi-arrow-${isPositive ? 'up' : 'down'}"></i> ${Math.abs(kpi.revenue.change)}%`;
+      }
+      if (revenueSubEl) revenueSubEl.textContent = `vs RWF ${kpi.revenue.previous.toLocaleString()} last period`;
+      
+      // Expenses KPI
+      const expensesEl = document.querySelector('.kpi:nth-child(2) .kpi-val');
+      const expensesChangeEl = document.querySelector('.kpi:nth-child(2) .kpi-badge');
+      const expensesSubEl = document.querySelector('.kpi:nth-child(2) .kpi-sub');
+      
+      if (expensesEl) expensesEl.textContent = `RWF ${kpi.expenses.value.toLocaleString()}`;
+      if (expensesChangeEl) {
+        expensesChangeEl.innerHTML = `<i class="bi bi-arrow-up"></i> ${Math.abs(kpi.expenses.change)}%`;
+      }
+      if (expensesSubEl) expensesSubEl.textContent = `vs RWF ${kpi.expenses.previous.toLocaleString()} last period`;
+      
+      // Profit KPI
+      const profitEl = document.querySelector('.kpi:nth-child(3) .kpi-val');
+      const profitChangeEl = document.querySelector('.kpi:nth-child(3) .kpi-badge');
+      const profitSubEl = document.querySelector('.kpi:nth-child(3) .kpi-sub');
+      
+      if (profitEl) profitEl.textContent = `RWF ${kpi.profit.value.toLocaleString()}`;
+      if (profitChangeEl) {
+        const isPositive = kpi.profit.change >= 0;
+        profitChangeEl.className = `kpi-badge ${isPositive ? 'kb-up' : 'kb-dn'}`;
+        profitChangeEl.innerHTML = `<i class="bi bi-arrow-${isPositive ? 'up' : 'down'}"></i> ${Math.abs(kpi.profit.change)}%`;
+      }
+      if (profitSubEl) profitSubEl.innerHTML = `Profit margin: <strong style="color:var(--blue);">${kpi.profit.margin}%</strong>`;
+    }
+    
+    // Update chart
+    function updateChart() {
+      const chartData = profitLossData.chart_data;
+      if (chartData.length === 0) return;
+      
+      const maxVal = Math.max(...chartData.map(w => w.revenue));
+      const barH = 130;
+      const chart = document.getElementById('barChart');
+      
+      chart.innerHTML = `<div class="chart-wrap">${chartData.map((w, i) => {
+        const sH = Math.round(w.revenue / maxVal * barH);
+        const eH = Math.round(w.expenses / maxVal * barH);
+        const pH = Math.round(w.profit / maxVal * barH);
+        return `<div class="chart-col">
+          <div class="chart-bar-group">
+            <div class="chart-bar bar-s" style="height:${sH}px;" title="Sales: RWF ${w.revenue.toLocaleString()}"></div>
+            <div class="chart-bar bar-e" style="height:${eH}px;border:1px solid var(--red);" title="Expenses: RWF ${w.expenses.toLocaleString()}"></div>
+            <div class="chart-bar bar-p" style="height:${pH}px;" title="Profit: RWF ${w.profit.toLocaleString()}"></div>
+          </div>
+          <div class="chart-lbl">Wk ${i + 1}</div>
+        </div>`;
+      }).join('')
+        }</div>`;
+    }
+    
+    // Update monthly table
+    function updateMonthlyTable() {
+      const monthlyData = profitLossData.monthly_data;
+      if (monthlyData.length === 0) return;
+      
+      const fmtRWF = n => n > 0 ? 'RWF ' + n.toLocaleString() : '—';
+      const tbl = document.getElementById('monthTable');
+      
+      tbl.innerHTML = `<thead><tr>
+      <th>Month</th><th>Revenue</th><th>Expenses</th><th>Net Profit</th><th>Margin</th><th>vs Prior</th>
+    </tr></thead><tbody>${monthlyData.map((m, i) => {
+        const profit = m.profit;
+        const margin = m.margin;
+        const prev = monthlyData[i - 1];
+        const growth = prev && prev.revenue > 0 && m.revenue > 0 ? (((m.revenue - prev.revenue) / prev.revenue) * 100).toFixed(1) : null;
+        
+        const monthName = new Date(m.month + '-01').toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+        
+        return `<tr>
+          <td style="font-weight:600;">${monthName}</td>
+          <td style="color:var(--green);font-weight:700;">${fmtRWF(m.revenue)}</td>
+          <td style="color:var(--red);font-weight:600;">${fmtRWF(m.expenses)}</td>
+          <td style="color:var(--blue);font-weight:700;">${m.revenue > 0 ? fmtRWF(profit) : '—'}</td>
+          <td>${margin !== null ? `<span class="profit-pct ${parseFloat(margin) >= 0 ? 'pp-pos' : 'pp-neg'}">${margin}%</span>` : '—'}</td>
+          <td>${growth !== null ? `<span style="font-size:12.5px;font-weight:700;color:${parseFloat(growth) >= 0 ? 'var(--green)' : 'var(--red)'};">${parseFloat(growth) >= 0 ? '+' : ''}${growth}%</span>` : '—'}</td>
+        </tr>`;
+      }).join('')
+        }</tbody>`;
+    }
+    
+    // Update statement section
+    function updateStatement() {
+      const kpi = profitLossData.kpi;
+      
+      // Update revenue total
+      const revenueTotalEl = document.querySelector('.stmt-row:nth-child(1) .stmt-val');
+      if (revenueTotalEl) revenueTotalEl.textContent = `RWF ${kpi.revenue.value.toLocaleString()}`;
+      
+      // Update expenses total
+      const expensesTotalEl = document.querySelector('.stmt-row:nth-child(6) .stmt-val');
+      if (expensesTotalEl) expensesTotalEl.textContent = `RWF ${kpi.expenses.value.toLocaleString()}`;
+      
+      // Update net profit
+      const netProfitEl = document.querySelector('.stmt-row.total .stmt-val');
+      if (netProfitEl) netProfitEl.textContent = `RWF ${kpi.profit.value.toLocaleString()}`;
+    }
+    
+    // Update profit margin ring
+    function updateProfitMargin() {
+      const margin = profitLossData.kpi.profit.margin;
+      
+      // Update percentage text
+      const marginTextEl = document.querySelector('.ring-svg text');
+      if (marginTextEl) marginTextEl.textContent = `${margin}%`;
+      
+      // Update ring progress
+      const ringCircle = document.querySelector('.ring-svg circle:last-child');
+      if (ringCircle) {
+        const circumference = 2 * Math.PI * 50;
+        const offset = circumference - (margin / 100) * circumference;
+        ringCircle.style.strokeDashoffset = offset;
+      }
+      
+      // Update description text
+      const descEl = document.querySelector('.margin-ring-wrap div:last-child div:last-child');
+      if (descEl) descEl.textContent = `RWF ${margin} is profit`;
+    }
+    
+    // Period selector
+    function setPeriod(p, btn) {
+      document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      fetchProfitLossData(p);
+    }
+    
+    // Theme toggle
     function toggleTheme() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const newTheme = isDark ? 'light' : 'dark';
@@ -1313,83 +1509,16 @@
       const icon = document.getElementById('themeIcon');
       if (icon) icon.className = isDark ? 'bi bi-moon-stars' : 'bi bi-sun-fill';
     }
-    window.addEventListener('DOMContentLoaded', () => {
-      const t = localStorage.getItem('theme_pref');
-      if (t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        const icon = document.getElementById('themeIcon');
-        if (icon) icon.className = 'bi bi-sun-fill';
-      }
-    });
-    /* ── Bar Chart (CSS bars, no library needed) ── */
-    const weeks = [
-      { lbl: 'Wk 1', sales: 280000, exp: 90000 },
-      { lbl: 'Wk 2', sales: 340000, exp: 105000 },
-      { lbl: 'Wk 3', sales: 390000, exp: 95000 },
-      { lbl: 'Wk 4', sales: 230500, exp: 90000 },
-    ];
-
-    function buildChart() {
-      const maxVal = Math.max(...weeks.map(w => w.sales));
-      const barH = 130;
-      const chart = document.getElementById('barChart');
-      chart.innerHTML = `<div class="chart-wrap">${weeks.map(w => {
-        const sH = Math.round(w.sales / maxVal * barH);
-        const eH = Math.round(w.exp / maxVal * barH);
-        const pH = Math.round((w.sales - w.exp) / maxVal * barH);
-        return `<div class="chart-col">
-          <div class="chart-bar-group">
-            <div class="chart-bar bar-s" style="height:${sH}px;" title="Sales: RWF ${w.sales.toLocaleString()}"></div>
-            <div class="chart-bar bar-e" style="height:${eH}px;border:1px solid var(--red);" title="Expenses: RWF ${w.exp.toLocaleString()}"></div>
-            <div class="chart-bar bar-p" style="height:${pH}px;" title="Profit: RWF ${(w.sales - w.exp).toLocaleString()}"></div>
-          </div>
-          <div class="chart-lbl">${w.lbl}</div>
-        </div>`;
-      }).join('')
-        }</div>`;
-    }
-
-    /* ── Monthly table ── */
-    const months = [
-      { m: 'January 2026', sales: 1088000, exp: 352000 },
-      { m: 'February 2026', sales: 1240500, exp: 380000 },
-      { m: 'March 2026', sales: 0, exp: 0 },
-    ];
-
-    function buildMonthTable() {
-      const fmtRWF = n => n > 0 ? 'RWF ' + n.toLocaleString() : '—';
-      const tbl = document.getElementById('monthTable');
-      tbl.innerHTML = `<thead><tr>
-      <th>Month</th><th>Revenue</th><th>Expenses</th><th>Net Profit</th><th>Margin</th><th>vs Prior</th>
-    </tr></thead><tbody>${months.map((m, i) => {
-        const profit = m.sales - m.exp;
-        const margin = m.sales > 0 ? ((profit / m.sales) * 100).toFixed(1) : null;
-        const prev = months[i - 1];
-        const growth = prev && prev.sales > 0 && m.sales > 0 ? (((m.sales - prev.sales) / prev.sales) * 100).toFixed(1) : null;
-        return `<tr>
-          <td style="font-weight:600;">${m.m}</td>
-          <td style="color:var(--green);font-weight:700;">${fmtRWF(m.sales)}</td>
-          <td style="color:var(--red);font-weight:600;">${fmtRWF(m.exp)}</td>
-          <td style="color:var(--blue);font-weight:700;">${m.sales > 0 ? fmtRWF(profit) : '—'}</td>
-          <td>${margin !== null ? `<span class="profit-pct ${parseFloat(margin) >= 0 ? 'pp-pos' : 'pp-neg'}">${margin}%</span>` : '—'}</td>
-          <td>${growth !== null ? `<span style="font-size:12.5px;font-weight:700;color:${parseFloat(growth) >= 0 ? 'var(--green)' : 'var(--red)'};">${parseFloat(growth) >= 0 ? '+' : ''}${growth}%</span>` : '—'}</td>
-        </tr>`;
-      }).join('')
-        }</tbody>`;
-    }
-
-    function setPeriod(p, btn) {
-      document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-    }
-
+    
+    // Mobile menu toggle
     function toggleMobileMenu() {
       const sb = document.getElementById('sidebar');
       const backdrop = document.getElementById('sbBackdrop');
       sb.classList.toggle('mob-open');
       backdrop.classList.toggle('show');
     }
-
+    
+    // Initialize
     window.addEventListener('DOMContentLoaded', () => {
       // Restore theme
       const t = localStorage.getItem('theme_pref');
@@ -1398,13 +1527,14 @@
         const icon = document.getElementById('themeIcon');
         if (icon) icon.className = 'bi bi-sun-fill';
       }
-
+      
       if (localStorage.getItem('sb_col') === '1') {
         document.getElementById('sidebar').classList.add('col');
         document.body.classList.add('col-mode');
       }
-      buildChart();
-      buildMonthTable();
+      
+      // Fetch data from database
+      fetchProfitLossData('quarterly');
     });
   </script>
 </body>

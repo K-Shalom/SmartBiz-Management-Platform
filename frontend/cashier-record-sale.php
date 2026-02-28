@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SmartBiz â€” Record Sale (Cashier)</title>
-    <link rel="stylesheet" href="css/notifications.css">
+    <link rel="stylesheet" href="../css/notifications.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
         rel="stylesheet" />
     <link
@@ -711,21 +711,21 @@
             </div>
 
             <div class="nav-lbl">My Workspace</div>
-            <a class="nav-a" href="cashier-dashboard.html" data-tip="Dashboard"><i class="bi bi-grid-1x2-fill"></i><span
+            <a class="nav-a" href="cashier-dashboard.php" data-tip="Dashboard"><i class="bi bi-grid-1x2-fill"></i><span
                     class="lbl">Dashboard</span></a>
-            <a class="nav-a active" href="cashier-record-sale.html" data-tip="Record Sale"><i
+            <a class="nav-a active" href="cashier-record-sale.php" data-tip="Record Sale"><i
                     class="bi bi-cart-plus-fill"></i><span class="lbl">Record Sale</span></a>
-            <a class="nav-a" href="cashier-sales.html" data-tip="My Sales"><i class="bi bi-receipt"></i><span
+            <a class="nav-a" href="cashier-sales.php" data-tip="My Sales"><i class="bi bi-receipt"></i><span
                     class="lbl">My Sales</span></a>
 
             <div class="nav-lbl">View Only</div>
-            <a class="nav-a" href="cashier-products.html" data-tip="Products"><i class="bi bi-box-seam"></i><span
+            <a class="nav-a" href="cashier-products.php" data-tip="Products"><i class="bi bi-box-seam"></i><span
                     class="lbl">View Products</span></a>
-            <a class="nav-a" href="cashier-expenses.html" data-tip="Expenses"><i class="bi bi-wallet2"></i><span
+            <a class="nav-a" href="cashier-expenses.php" data-tip="Expenses"><i class="bi bi-wallet2"></i><span
                     class="lbl">Record Expense</span></a>
         </nav>
         <div class="sb-footer">
-            <a href="index.html" class="user-row">
+            <a href="logout.php" class="user-row">
                 <div class="avatar">AM</div>
                 <div class="user-inf">
                     <div class="u-name">Alice Mukamana</div>
@@ -764,7 +764,7 @@
                         </div>
                     </div>
                 </div>
-                <a href="cashier-settings.html" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
+                <a href="cashier-settings.php" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
                 <div class="icon-btn" onclick="toggleTheme()"><i class="bi bi-moon-stars" id="themeIcon"></i></div>
             </div>
         </div>
@@ -772,7 +772,7 @@
         <div class="content">
             <div class="page-head">
                 <h2>Enter Sale Details</h2>
-                <a href="cashier-dashboard.html" class="btn btn-ghost"><i class="bi bi-arrow-left"></i> Back to
+                <a href="cashier-dashboard.php" class="btn btn-ghost"><i class="bi bi-arrow-left"></i> Back to
                     Dashboard</a>
             </div>
 
@@ -797,10 +797,10 @@
                         </div>
                         <div class="field">
                             <label>Payment Method</label>
-                            <select class="form-control">
-                                <option>CASH</option>
-                                <option>MOMO</option>
-                                <option>BANK Transfer</option>
+                            <select class="form-control" id="paymentMethod">
+                                <option value="CASH">Cash</option>
+                                <option value="MOMO">Mobile Money (MoMo)</option>
+                                <option value="BANK">Bank Transfer</option>
                             </select>
                         </div>
                     </div>
@@ -898,7 +898,7 @@
                     </div>
 
                     <div style="margin-top: 30px; display: flex; justify-content: flex-end; gap: 12px;">
-                        <button class="btn btn-ghost" onclick="location.href='cashier-dashboard.html'">Discard</button>
+                        <button class="btn btn-ghost" onclick="location.href='cashier-dashboard.php'">Discard</button>
                         <button class="btn btn-primary" onclick="submitSale()"><i class="bi bi-check2-circle"></i>
                             Confirm & Save</button>
                     </div>
@@ -908,14 +908,51 @@
     </div>
 
     <script>
-        const prices = {
-            'Laptop HP 15 â€” RWF 450,000': 450000,
-            'USB Cable â€” RWF 3,500': 3500,
-            'Mouse Wireless â€” RWF 12,000': 12000,
-            'Keyboard â€” RWF 8,000': 8000,
-            'Laptop Repair â€” RWF 15,000': 15000,
-            'Network Setup â€” RWF 25,000': 25000
-        };
+        let clients = [];
+        let products = [];
+        let services = [];
+
+        function loadData() {
+            // Load Clients
+            fetch('../backend/api.php/clients')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        clients = data.clients;
+                        const sel = document.getElementById('clientSelect');
+                        // Keep NEW option
+                        sel.innerHTML = '<option value="">Select client...</option>' + 
+                            clients.map(c => `<option value="${c.client_id}">${c.full_name}</option>`).join('') +
+                            '<option value="NEW">New Client (+)</option>';
+                    }
+                });
+
+            // Load Products & Services
+            Promise.all([
+                fetch('../backend/api.php/products').then(res => res.json()),
+                fetch('../backend/api.php/services').then(res => res.json())
+            ]).then(([pData, sData]) => {
+                if (pData.success) products = pData.products;
+                if (sData.success) services = sData.services;
+                
+                // Initial row
+                updateAllRows();
+            });
+        }
+
+        function updateAllRows() {
+            document.querySelectorAll('.product-row select').forEach(sel => {
+                const val = sel.value;
+                sel.innerHTML = '<option value="">Select item...</option>' +
+                    '<optgroup label="Products">' +
+                    products.map(p => `<option value="p_${p.product_id}" data-price="${p.unit_price}">[P] ${p.product_name} — RWF ${Number(p.unit_price).toLocaleString()}</option>`).join('') +
+                    '</optgroup>' +
+                    '<optgroup label="Services">' +
+                    services.map(s => `<option value="s_${s.service_id}" data-price="${s.service_price}">[S] ${s.service_name} — RWF ${Number(s.service_price).toLocaleString()}</option>`).join('') +
+                    '</optgroup>';
+                sel.value = val;
+            });
+        }
 
         function handleClientChange(sel) {
             const box = document.getElementById('newClientForm');
@@ -931,20 +968,46 @@
         function registerClient() {
             const name = document.getElementById('ncName').value.trim();
             const phone = document.getElementById('ncPhone').value.trim();
-            if (!name || !phone) { alert("Please fill name and phone."); return; }
-            const sel = document.getElementById('clientSelect');
-            const opt = document.createElement('option');
-            opt.value = name; opt.textContent = name;
-            sel.insertBefore(opt, sel.querySelector('option[value="NEW"]'));
-            sel.value = name;
+            if (!name || !phone) { showNotification('Warning', 'Please fill name and phone.', 'warning'); return; }
+            
+            const formData = new FormData();
+            formData.append('full_name', name);
+            formData.append('phone_number', phone);
+            formData.append('email', document.getElementById('ncEmail')?.value || '');
+            formData.append('address', document.getElementById('ncAddress')?.value || '');
 
-            // Clear fields
-            document.getElementById('ncName').value = "";
-            document.getElementById('ncPhone').value = "";
-            if (document.getElementById('ncEmail')) document.getElementById('ncEmail').value = "";
-            if (document.getElementById('ncAddress')) document.getElementById('ncAddress').value = "";
-
-            document.getElementById('newClientForm').classList.remove('open');
+            fetch('../backend/api.php/clients', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification('Success', 'Client registered', 'success');
+                    // Reload clients and select the new one
+                    fetch('../backend/api.php/clients')
+                        .then(r => r.json())
+                        .then(d => {
+                            if (d.success) {
+                                clients = d.clients;
+                                const sel = document.getElementById('clientSelect');
+                                sel.innerHTML = '<option value="">Select client...</option>' + 
+                                    clients.map(c => `<option value="${c.client_id}">${c.full_name}</option>`).join('') +
+                                    '<option value="NEW">New Client (+)</option>';
+                                sel.value = data.client_id;
+                                handleClientChange(sel);
+                            }
+                        });
+                    
+                    // Clear fields
+                    document.getElementById('ncName').value = "";
+                    document.getElementById('ncPhone').value = "";
+                    if (document.getElementById('ncEmail')) document.getElementById('ncEmail').value = "";
+                    if (document.getElementById('ncAddress')) document.getElementById('ncAddress').value = "";
+                } else {
+                    showNotification('Error', data.message, 'error');
+                }
+            });
         }
 
         function addRow() {
@@ -954,14 +1017,10 @@
                 <select onchange="calcTotal()">
                     <option value="">Select item...</option>
                     <optgroup label="Products">
-                        <option>Laptop HP 15 â€” RWF 450,000</option>
-                        <option>USB Cable â€” RWF 3,500</option>
-                        <option>Mouse Wireless â€” RWF 12,000</option>
-                        <option>Keyboard â€” RWF 8,000</option>
+                        ${products.map(p => `<option value="p_${p.product_id}" data-price="${p.unit_price}">[P] ${p.product_name} — RWF ${Number(p.unit_price).toLocaleString()}</option>`).join('')}
                     </optgroup>
                     <optgroup label="Services">
-                        <option>Laptop Repair â€” RWF 15,000</option>
-                        <option>Network Setup â€” RWF 25,000</option>
+                        ${services.map(s => `<option value="s_${s.service_id}" data-price="${s.service_price}">[S] ${s.service_name} — RWF ${Number(s.service_price).toLocaleString()}</option>`).join('')}
                     </optgroup>
                 </select>
                 <input type="number" value="1" min="1" onchange="calcTotal()" />
@@ -982,8 +1041,8 @@
             document.querySelectorAll('.product-row').forEach(row => {
                 const sel = row.querySelector('select');
                 const qty = parseInt(row.querySelector('input[type="number"]').value) || 0;
-                const txt = sel.options[sel.selectedIndex]?.text;
-                const price = prices[txt] || 0;
+                const opt = sel.options[sel.selectedIndex];
+                const price = opt ? parseFloat(opt.dataset.price || 0) : 0;
                 const lineTotal = price * qty;
                 row.querySelector('input[type="text"]').value = lineTotal > 0 ? 'RWF ' + lineTotal.toLocaleString() : 'RWF 0';
                 sub += lineTotal;
@@ -996,10 +1055,59 @@
         }
 
         function submitSale() {
-            const client = document.getElementById('clientSelect').value;
-            if (!client || client === "NEW") { alert("Please select a client."); return; }
-            alert("Sale recorded successfully!");
-            window.location.href = 'cashier-sales.html';
+            const client_id = document.getElementById('clientSelect').value;
+            if (!client_id || client_id === "NEW") { showNotification('Warning', "Please select a client.", 'warning'); return; }
+            
+            const items = [];
+            let total_amount = 0;
+            let valid = true;
+            
+            document.querySelectorAll('.product-row').forEach(row => {
+                const sel = row.querySelector('select');
+                const qty = parseInt(row.querySelector('input[type="number"]').value) || 0;
+                const val = sel.value;
+                if (!val || qty <= 0) { valid = false; return; }
+                
+                const [type, id] = val.split('_');
+                const opt = sel.options[sel.selectedIndex];
+                const price = parseFloat(opt.dataset.price);
+                
+                items.push({
+                    type: type === 'p' ? 'product' : 'service',
+                    id: id,
+                    quantity: qty,
+                    unit_price: price
+                });
+                total_amount += price * qty;
+            });
+            
+            if (!valid || items.length === 0) { showNotification('Warning', 'Please select items and quantities.', 'warning'); return; }
+            
+            const discount = parseFloat(document.getElementById('discount').value) || 0;
+            const final_amount = total_amount - discount;
+            const payment_method = document.getElementById('paymentMethod').value;
+
+            const formData = new FormData();
+            formData.append('client_id', client_id);
+            formData.append('total_amount', total_amount);
+            formData.append('discount', discount);
+            formData.append('final_amount', final_amount);
+            formData.append('payment_method', payment_method);
+            formData.append('items', JSON.stringify(items));
+
+            fetch('../backend/api.php/sales', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification('Success', 'Sale recorded successfully!', 'success');
+                    setTimeout(() => window.location.href = 'cashier-sales.php', 1000);
+                } else {
+                    showNotification('Error', data.message, 'error');
+                }
+            });
         }
 
         function toggleSidebar() {
@@ -1038,9 +1146,10 @@
                 document.getElementById('sidebar').classList.add('col');
                 document.body.classList.add('col-mode');
             }
+            loadData();
         });
     </script>
-    <script src="js/notifications.js"></script>
+    <script src="../js/notifications.js"></script>
 </body>
 
 </html>

@@ -1,3 +1,7 @@
+<?php
+require_once '../backend/session.php';
+checkSession('CASHIER');
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,7 +9,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmartBiz — Cashier Dashboard</title>
-  <link rel="stylesheet" href="css/notifications.css">
+  <link rel="stylesheet" href="../css/notifications.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
     rel="stylesheet" />
   <link
@@ -700,19 +704,19 @@
     </div>
     <nav class="sb-nav">
       <div class="nav-lbl">My Workspace</div>
-      <a class="nav-a active" href="cashier-dashboard.html"><i class="bi bi-grid-1x2-fill"></i><span
+      <a class="nav-a active" href="cashier-dashboard.php"><i class="bi bi-grid-1x2-fill"></i><span
           class="lbl">Dashboard</span></a>
-      <a class="nav-a" href="cashier-record-sale.html"><i class="bi bi-cart-plus-fill"></i><span class="lbl">Record
+      <a class="nav-a" href="cashier-record-sale.php"><i class="bi bi-cart-plus-fill"></i><span class="lbl">Record
           Sale</span></a>
-      <a class="nav-a" href="cashier-sales.html"><i class="bi bi-receipt"></i><span class="lbl">My Sales</span></a>
+      <a class="nav-a" href="cashier-sales.php"><i class="bi bi-receipt"></i><span class="lbl">My Sales</span></a>
 
       <div class="nav-lbl">Inventory</div>
-      <a class="nav-a" href="cashier-products.html"><i class="bi bi-box-seam"></i><span class="lbl">View
+      <a class="nav-a" href="cashier-products.php"><i class="bi bi-box-seam"></i><span class="lbl">View
           Products</span></a>
-      <a class="nav-a" href="cashier-expenses.html"><i class="bi bi-wallet2"></i><span class="lbl">Expenses</span></a>
+      <a class="nav-a" href="cashier-expenses.php"><i class="bi bi-wallet2"></i><span class="lbl">Expenses</span></a>
     </nav>
     <div class="sb-footer">
-      <a href="index.html" class="user-row">
+      <a href="logout.php" class="user-row">
         <div class="avatar">AM</div>
         <div class="user-inf">
           <div class="u-name">Alice Mukamana</div>
@@ -751,7 +755,7 @@
             </div>
           </div>
         </div>
-        <a href="cashier-settings.html" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
+        <a href="cashier-settings.php" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
         <div class="icon-btn" onclick="toggleTheme()"><i class="bi bi-moon-stars" id="themeIcon"></i></div>
       </div>
     </div>
@@ -759,10 +763,10 @@
     <div class="content">
       <div class="welcome-row">
         <div class="welcome-txt">
-          <h2>Good morning, Alice 👋</h2>
+          <h2 id="greeting">Good morning, Alice 👋</h2>
           <p>Here's what's happening with your store today.</p>
         </div>
-        <a href="cashier-record-sale.html" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Sale</a>
+        <a href="cashier-record-sale.php" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Sale</a>
       </div>
 
       <div class="stats-row">
@@ -771,20 +775,20 @@
           <div class="stat-top">
             <div class="stat-icon" style="background:rgba(59,130,246,0.15); color:var(--blue);"><i
                 class="bi bi-cart-check"></i></div>
-            <span class="stat-trend v-up" style="background:rgba(16,185,129,0.15); color:var(--green);">+8</span>
+            <span class="stat-trend v-up" style="background:rgba(16,185,129,0.15); color:var(--green);">—</span>
           </div>
-          <div class="stat-val">24</div>
-          <div class="stat-lbl">Sales Today</div>
+          <div class="stat-val" id="statSalesToday">0</div>
+          <div class="stat-lbl">Sales (Live)</div>
         </div>
         <div class="stat-card">
           <i class="bi bi-cash bg-icon"></i>
           <div class="stat-top">
             <div class="stat-icon" style="background:rgba(16,185,129,0.15); color:var(--green);"><i
                 class="bi bi-wallet2"></i></div>
-            <span class="stat-trend v-up" style="background:rgba(16,185,129,0.15); color:var(--green);">+12%</span>
+            <span class="stat-trend v-up" style="background:rgba(16,185,129,0.15); color:var(--green);">—</span>
           </div>
-          <div class="stat-val">RWF 348,000</div>
-          <div class="stat-lbl">Revenue Today</div>
+          <div class="stat-val" id="statRevenue">RWF 0</div>
+          <div class="stat-lbl">Revenue (Live)</div>
         </div>
         <div class="stat-card">
           <i class="bi bi-box bg-icon"></i>
@@ -792,7 +796,7 @@
             <div class="stat-icon" style="background:rgba(245,158,11,0.15); color:var(--amber);"><i
                 class="bi bi-box-seam"></i></div>
           </div>
-          <div class="stat-val">142</div>
+          <div class="stat-val" id="statStock">0</div>
           <div class="stat-lbl">Items Available</div>
         </div>
       </div>
@@ -801,7 +805,7 @@
         <div class="panel">
           <div class="panel-head">
             <span class="panel-title">My Recent Sales</span>
-            <a href="cashier-sales.html" class="panel-link">View all <i class="bi bi-chevron-right"></i></a>
+            <a href="cashier-sales.php" class="panel-link">View all <i class="bi bi-chevron-right"></i></a>
           </div>
           <div class="tbl-wrap">
             <table>
@@ -813,31 +817,9 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>#INV-0041</td>
-                  <td style="font-weight:700;">RWF 45,000</td>
-                  <td><span class="badge b-paid">Paid</span></td>
-                </tr>
-                <tr>
-                  <td>#INV-0040</td>
-                  <td style="font-weight:700;">RWF 120,000</td>
-                  <td><span class="badge b-paid">Paid</span></td>
-                </tr>
-                <tr>
-                  <td>#INV-0039</td>
-                  <td style="font-weight:700;">RWF 67,500</td>
-                  <td><span class="badge b-pending">Pending</span></td>
-                </tr>
-                <tr>
-                  <td>#INV-0038</td>
-                  <td style="font-weight:700;">RWF 32,000</td>
-                  <td><span class="badge b-paid">Paid</span></td>
-                </tr>
-                <tr>
-                  <td>#INV-0037</td>
-                  <td style="font-weight:700;">RWF 83,500</td>
-                  <td><span class="badge b-paid">Paid</span></td>
-                </tr>
+              <tbody id="recentSalesBody">
+                <tr><td colspan="3" style="text-align:center;padding:20px;">Loading...</td></tr>
+              </tbody>
               </tbody>
             </table>
           </div>
@@ -846,40 +828,19 @@
         <div class="panel">
           <div class="panel-head">
             <span class="panel-title">Stock Status</span>
-            <a href="cashier-products.html" class="panel-link">Inventory <i class="bi bi-chevron-right"></i></a>
+            <a href="cashier-products.php" class="panel-link">Inventory <i class="bi bi-chevron-right"></i></a>
           </div>
           <div>
-            <div class="stock-item">
-              <span class="stock-n">Laptop HP 15</span>
-              <span class="stock-v v-ok">8 pcs</span>
-            </div>
-            <div class="stock-item">
-              <span class="stock-n">USB Cable Type-C</span>
-              <span class="stock-v v-ok">34 pcs</span>
-            </div>
-            <div class="stock-item">
-              <span class="stock-n">Mouse Wireless</span>
-              <span class="stock-v v-low">3 pcs ⚠</span>
-            </div>
-            <div class="stock-item">
-              <span class="stock-n">Keyboard USB</span>
-              <span class="stock-v v-ok">11 pcs</span>
-            </div>
-            <div class="stock-item">
-              <span class="stock-n">Flash Drive 64GB</span>
-              <span class="stock-v v-out">0 pcs ✕</span>
-            </div>
-            <div class="stock-item">
-              <span class="stock-n">Monitor 24"</span>
-              <span class="stock-v v-ok">5 pcs</span>
-            </div>
+          <div id="stockBody">
+            <div style="text-align:center;padding:20px;color:var(--muted);">Loading stock...</div>
+          </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="js/notifications.js"></script>
+  <script src="../js/notifications.js"></script>
   <script>
     function toggleTheme() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -904,12 +865,88 @@
         if (icon) icon.className = 'bi bi-sun-fill';
       }
 
-      // Restore sidebar
+      // Update greeting based on time of day
+      function updateGreeting() {
+        const now = new Date();
+        const hour = now.getHours();
+        const greetingEl = document.getElementById('greeting');
+        
+        let greeting;
+        if (hour < 12) {
+          greeting = 'Good morning';
+        } else if (hour < 17) {
+          greeting = 'Good afternoon';
+        } else {
+          greeting = 'Good evening';
+        }
+        
+        if (greetingEl) {
+          greetingEl.textContent = `${greeting}, Alice 👋`;
+        }
+      }
+
+      // Update greeting immediately
+      updateGreeting();
+      
+      // Update greeting every minute
+      setInterval(updateGreeting, 60000);
+      
       if (localStorage.getItem('sb_col') === '1') {
         document.getElementById('sidebar').classList.add('col');
         document.body.classList.add('col-mode');
       }
+      loadDashboard();
     });
+
+    function loadDashboard() {
+      fetch('../backend/api.php/dashboard')
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            const d = data.data;
+            const stats = d.stats;
+            const fmt = n => 'RWF ' + Number(n).toLocaleString();
+            
+            document.getElementById('statSalesToday').textContent = stats.total_sales;
+            document.getElementById('statRevenue').textContent = fmt(stats.total_revenue);
+            document.getElementById('statStock').textContent = stats.total_products;
+
+            // Recent Sales
+            const rsBody = document.getElementById('recentSalesBody');
+            if (d.recent_sales.length === 0) {
+              rsBody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:20px;">No recent sales</td></tr>';
+            } else {
+              rsBody.innerHTML = d.recent_sales.map(s => `
+                <tr>
+                  <td>#${s.invoice_no}</td>
+                  <td style="font-weight:700;">${fmt(s.final_amount)}</td>
+                  <td><span class="badge b-paid">Paid</span></td>
+                </tr>
+              `).join('');
+            }
+
+            // Stock Status
+            const sBody = document.getElementById('stockBody');
+            if (d.low_stock_products.length === 0) {
+              sBody.innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted);">All items in good stock</div>';
+            } else {
+              sBody.innerHTML = d.low_stock_products.map(p => {
+                let cls = 'v-ok';
+                let icon = '';
+                if (p.stock_quantity === 0) { cls = 'v-out'; icon = ' ✕'; }
+                else if (p.stock_quantity <= 3) { cls = 'v-low'; icon = ' ⚠'; }
+                
+                return `
+                  <div class="stock-item">
+                    <span class="stock-n">${p.product_name}</span>
+                    <span class="stock-v ${cls}">${p.stock_quantity} pcs${icon}</span>
+                  </div>
+                `;
+              }).join('');
+            }
+          }
+        });
+    }
 
     function toggleMobileMenu() {
       const sb = document.getElementById('sidebar');

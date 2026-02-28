@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
-  <link href="css/notifications.css" rel="stylesheet">
+  <link href="../css/notifications.css" rel="stylesheet">
   <style>
     :root {
       --sb-bg: var(--card);
@@ -1163,27 +1163,27 @@
       </div>
 
       <div class="nav-lbl">My Workspace</div>
-      <a class="nav-a" href="cashier-dashboard.html" data-tip="Dashboard">
+      <a class="nav-a" href="cashier-dashboard.php" data-tip="Dashboard">
         <i class="bi bi-grid-1x2-fill"></i><span class="lbl">Dashboard</span>
       </a>
-      <a class="nav-a" href="cashier-dashboard.html" data-tip="Record Sale">
+      <a class="nav-a" href="cashier-dashboard.php" data-tip="Record Sale">
         <i class="bi bi-cart-plus-fill"></i><span class="lbl">Record Sale</span>
       </a>
-      <a class="nav-a" href="cashier-sales.html" data-tip="My Sales">
+      <a class="nav-a" href="cashier-sales.php" data-tip="My Sales">
         <i class="bi bi-receipt"></i><span class="lbl">My Sales</span>
       </a>
 
       <div class="nav-lbl">View Only</div>
-      <a class="nav-a active" href="cashier-products.html" data-tip="Products">
+      <a class="nav-a active" href="cashier-products.php" data-tip="Products">
         <i class="bi bi-box-seam"></i><span class="lbl">View Products</span>
       </a>
-      <a class="nav-a" href="cashier-expenses.html" data-tip="Expenses">
+      <a class="nav-a" href="cashier-expenses.php" data-tip="Expenses">
         <i class="bi bi-wallet2"></i><span class="lbl">Record Expense</span>
       </a>
     </nav>
 
     <div class="sb-footer">
-      <a href="index.html" class="user-row">
+      <a href="logout.php" class="user-row">
         <div class="avatar">AM</div>
         <div class="user-inf">
           <div class="u-name">Alice Mukamana</div>
@@ -1226,7 +1226,7 @@
             </div>
           </div>
         </div>
-        <a href="cashier-settings.html" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
+        <a href="cashier-settings.php" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
         <div class="icon-btn" onclick="toggleTheme()" title="Toggle Theme"><i class="bi bi-moon-stars"
             id="themeIcon"></i></div>
       </div>
@@ -1413,22 +1413,37 @@
         if (icon) icon.className = 'bi bi-sun-fill';
       }
     });
-    /* â”€â”€ Data â”€â”€ */
-    let products = [
-      { id: 1, name: 'Laptop HP 15', desc: 'Intel Core i5, 8GB RAM, 256GB SSD', price: 450000, qty: 8, cat: 'Electronics', by: 'Shalom K.' },
-      { id: 2, name: 'USB Cable Type-C', desc: '2m braided fast charge cable', price: 3500, qty: 34, cat: 'Accessories', by: 'Shalom K.' },
-      { id: 3, name: 'Mouse Wireless', desc: 'Ergonomic 2.4GHz wireless mouse', price: 12000, qty: 3, cat: 'Peripherals', by: 'Alice M.' },
-      { id: 4, name: 'Keyboard USB', desc: 'Mechanical USB keyboard full-size', price: 8000, qty: 11, cat: 'Peripherals', by: 'Shalom K.' },
-      { id: 5, name: 'Flash Drive 64GB', desc: 'USB 3.0 high-speed flash storage', price: 6500, qty: 0, cat: 'Storage', by: 'Alice M.' },
-      { id: 6, name: 'Monitor 24"', desc: 'Full HD IPS display 75Hz', price: 120000, qty: 5, cat: 'Electronics', by: 'Shalom K.' },
-      { id: 7, name: 'Webcam HD 1080p', desc: 'Wide-angle USB webcam with mic', price: 22000, qty: 7, cat: 'Accessories', by: 'Shalom K.' },
-      { id: 8, name: 'Headphones BT', desc: 'Wireless Bluetooth over-ear', price: 35000, qty: 4, cat: 'Accessories', by: 'Alice M.' },
-      { id: 9, name: 'HDMI Cable 3m', desc: 'High-speed HDMI 4K cable', price: 4500, qty: 20, cat: 'Accessories', by: 'Shalom K.' },
-      { id: 10, name: 'Power Bank 20000mAh', desc: 'Dual USB quick charge power bank', price: 18000, qty: 6, cat: 'Electronics', by: 'Alice M.' },
-      { id: 11, name: 'Laptop Stand', desc: 'Aluminum adjustable laptop stand', price: 9500, qty: 9, cat: 'Accessories', by: 'Shalom K.' },
-      { id: 12, name: 'USB Hub 7-Port', desc: 'USB 3.0 7-port hub with power', price: 14000, qty: 2, cat: 'Peripherals', by: 'Shalom K.' }
-    ];
+    /* ── Data ── */
+    let products = [];
     let deleteId = null, editId = null;
+
+    async function loadProducts() {
+      try {
+        const res = await fetch('../backend/api.php/products');
+        const data = await res.json();
+        if (data.success) {
+          products = data.products;
+          renderTable(products);
+          updateStats();
+        }
+      } catch (err) {
+        console.error('Error loading products:', err);
+      }
+    }
+
+    function updateStats() {
+      const total = products.length;
+      const low = products.filter(p => p.stock_quantity > 0 && p.stock_quantity <= 3).length;
+      const out = products.filter(p => p.stock_quantity == 0).length;
+      
+      const statTotal = document.getElementById('statTotal');
+      const statLow = document.getElementById('statLow');
+      const statOut = document.getElementById('statOut');
+      
+      if (statTotal) statTotal.textContent = total;
+      if (statLow) statLow.textContent = low;
+      if (statOut) statOut.textContent = out;
+    }
 
     const icons = {
       Electronics: 'bi-laptop', Accessories: 'bi-headphones', Storage: 'bi-device-hdd', Peripherals:
@@ -1454,22 +1469,22 @@
       <td style="color:var(--muted);font-size:12px;">${String(i + 1).padStart(2, '0')}</td>
       <td>
         <div class="prod-thumb">
-          <div class="thumb-icon"><i class="bi ${icons[p.cat] || 'bi-box-seam'}"></i></div>
+          <div class="thumb-icon"><i class="bi ${icons[p.category] || 'bi-box-seam'}"></i></div>
           <div>
-            <div class="td-name">${p.name}</div>
-            <div style="font-size:11px;color:var(--muted);">${p.cat}</div>
+            <div class="td-name">${p.product_name}</div>
+            <div style="font-size:11px;color:var(--muted);">${p.category}</div>
           </div>
         </div>
       </td>
-      <td class="td-desc">${p.desc}</td>
-      <td class="td-price">RWF ${p.price.toLocaleString()}</td>
-      <td style="font-family:'Syne',sans-serif;font-weight:700;">${p.qty}</td>
-      <td>${stockStatus(p.qty)}</td>
-      <td style="font-size:12.5px;color:var(--muted);">${p.by}</td>
+      <td class="td-desc">${p.description || '—'}</td>
+      <td class="td-price">RWF ${Number(p.unit_price).toLocaleString()}</td>
+      <td style="font-family:'Syne',sans-serif;font-weight:700;">${p.stock_quantity}</td>
+      <td>${stockStatus(Number(p.stock_quantity))}</td>
+      <td style="font-size:12.5px;color:var(--muted);">System</td>
       <td>
         <div class="td-actions">
-          <button class="btn btn-sm btn-edit" onclick="editProduct(${p.id})"><i class="bi bi-pencil"></i> Edit</button>
-          <button class="btn btn-sm btn-del" onclick="openConfirm(${p.id},'${p.name}')"><i
+          <button class="btn btn-sm btn-edit" onclick="editProduct(${p.product_id})"><i class="bi bi-pencil"></i> Edit</button>
+          <button class="btn btn-sm btn-del" onclick="openConfirm(${p.product_id},'${p.product_name}')"><i
               class="bi bi-trash3"></i></button>
         </div>
       </td>
@@ -1481,19 +1496,19 @@
       const q = document.getElementById('searchInput').value.toLowerCase();
       const sf = document.getElementById('stockFilter').value;
       let filtered = products.filter(p => {
-        const match = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) ||
-          p.cat.toLowerCase().includes(q);
-        const stockOk = !sf || (sf === 'ok' && p.qty > 3) || (sf === 'low' && p.qty > 0 && p.qty <= 3) || (sf === 'out' &&
-          p.qty === 0); return match && stockOk;
+        const match = (p.product_name || '').toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q) ||
+          (p.category || '').toLowerCase().includes(q);
+        const stockOk = !sf || (sf === 'ok' && p.stock_quantity > 3) || (sf === 'low' && p.stock_quantity > 0 && p.stock_quantity <= 3) || (sf === 'out' &&
+          p.stock_quantity == 0); return match && stockOk;
       }); renderTable(filtered);
     } /* â”€â”€ Modal â”€â”€ */ function openModal(id = null) {
       editId = id; document.getElementById('modalTitle').textContent = id ? 'Edit Product' : 'Add New Product'; if (id) {
-        const p = products.find(x => x.id === id);
-        document.getElementById('mName').value = p.name;
-        document.getElementById('mDesc').value = p.desc;
-        document.getElementById('mPrice').value = p.price;
-        document.getElementById('mQty').value = p.qty;
-        document.getElementById('mCat').value = p.cat;
+        const p = products.find(x => x.product_id == id);
+        document.getElementById('mName').value = p.product_name;
+        document.getElementById('mDesc').value = p.description;
+        document.getElementById('mPrice').value = p.unit_price;
+        document.getElementById('mQty').value = p.stock_quantity;
+        document.getElementById('mCat').value = p.category;
       } else {
         ['mName', 'mDesc', 'mPrice', 'mQty'].forEach(id => document.getElementById(id).value = '');
       }
@@ -1502,22 +1517,39 @@
 
     function closeModal() { document.getElementById('productModal').classList.remove('open'); editId = null; }
 
-    function saveProduct() {
+    async function saveProduct() {
       const name = document.getElementById('mName').value.trim();
-      const price = parseInt(document.getElementById('mPrice').value) || 0;
-      const qty = parseInt(document.getElementById('mQty').value) || 0;
-      if (!name || !price) { alert('Please fill in required fields.'); return; }
-      if (editId) {
-        const p = products.find(x => x.id === editId);
-        p.name = name; p.desc = document.getElementById('mDesc').value;
-        p.price = price; p.qty = qty; p.cat = document.getElementById('mCat').value;
-      } else {
-        products.push({
-          id: products.length + 1, name, desc: document.getElementById('mDesc').value, price, qty, cat:
-            document.getElementById('mCat').value, by: 'Shalom K.'
+      const price = document.getElementById('mPrice').value;
+      const qty = document.getElementById('mQty').value;
+      const cat = document.getElementById('mCat').value;
+      const desc = document.getElementById('mDesc').value;
+      
+      if (!name || !price) { showNotification('Warning', 'Please fill in required fields.', 'warning'); return; }
+      
+      const formData = new FormData();
+      if (editId) formData.append('product_id', editId);
+      formData.append('product_name', name);
+      formData.append('unit_price', price);
+      formData.append('stock_quantity', qty);
+      formData.append('category', cat);
+      formData.append('description', desc);
+
+      try {
+        const res = await fetch('../backend/api.php/products', {
+          method: 'POST',
+          body: formData
         });
+        const data = await res.json();
+        if (data.success) {
+          showNotification('Success', data.message, 'success');
+          closeModal();
+          loadProducts();
+        } else {
+          showNotification('Error', data.message, 'error');
+        }
+      } catch (err) {
+        console.error('Error saving product:', err);
       }
-      closeModal(); filterTable();
     }
 
     /* â”€â”€ Delete â”€â”€ */
@@ -1527,9 +1559,22 @@
       document.getElementById('confirmModal').classList.add('open');
     }
     function closeConfirm() { document.getElementById('confirmModal').classList.remove('open'); deleteId = null; }
-    function confirmDelete() {
-      products = products.filter(p => p.id !== deleteId);
-      closeConfirm(); filterTable();
+    async function confirmDelete() {
+      try {
+        const res = await fetch('../backend/api.php/products?id=' + deleteId, {
+          method: 'DELETE'
+        });
+        const data = await res.json();
+        if (data.success) {
+          showNotification('Deleted', data.message, 'success');
+          closeConfirm();
+          loadProducts();
+        } else {
+          showNotification('Error', data.message, 'error');
+        }
+      } catch (err) {
+        console.error('Error deleting product:', err);
+      }
     }
 
     function editProduct(id) { openModal(id); }
@@ -1555,7 +1600,7 @@
         document.getElementById('sidebar').classList.add('col');
         document.body.classList.add('col-mode');
       }
-      renderTable(products);
+      loadProducts();
     });
 
     // close modal on overlay click
@@ -1568,7 +1613,7 @@
         closeConfirm();
     });
   </script>
-  <script src="js/notifications.js"></script>
+  <script src="../js/notifications.js"></script>
 </body>
 
 </html>

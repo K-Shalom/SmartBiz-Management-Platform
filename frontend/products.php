@@ -1,27 +1,28 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmartBiz â€” Clients</title>
+  <title>SmartBiz â€” Products</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
     rel="stylesheet" />
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
-  <link href="css/notifications.css" rel="stylesheet">
+  <link href="../css/notifications.css" rel="stylesheet">
   <style>
     :root {
       --sb-bg: var(--card);
       --sb-border: var(--border);
       --sb-text: var(--muted);
       --sb-active-bg: var(--green-l);
+      --sb-active: var(--green-d);
       --sb-hover: var(--subtle);
       --sb-w: 240px;
       --sb-w-col: 64px;
       --bg: #f8fafc;
-      --card: #fff;
+      --card: #ffffff;
       --border: #e2e8f0;
       --text: #0f172a;
       --muted: #64748b;
@@ -35,12 +36,10 @@
       --red-l: #fee2e2;
       --amber: #f59e0b;
       --amber-l: #fef3c7;
-      --purple: #8b5cf6;
-      --purple-l: #ede9fe;
       --r: 12px;
       --r-sm: 8px;
-      --shadow: 0 1px 3px rgba(0, 0, 0, .07), 0 1px 2px rgba(0, 0, 0, .05);
-      --shadow-md: 0 4px 24px rgba(0, 0, 0, .09);
+      --shadow: 0 1px 3px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .05);
+      --shadow-md: 0 4px 24px rgba(0, 0, 0, .1);
     }
 
     [data-theme="dark"] {
@@ -76,6 +75,7 @@
       overflow-x: hidden;
     }
 
+    /* â”€â”€ SIDEBAR (reused) â”€â”€ */
     .sidebar {
       width: var(--sb-w);
       height: 100vh;
@@ -248,6 +248,20 @@
       opacity: 0;
     }
 
+    .nav-a .nbadge {
+      background: var(--green);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 100px;
+      transition: opacity .15s;
+    }
+
+    .sidebar.col .nav-a .nbadge {
+      opacity: 0;
+    }
+
     .nav-a:hover {
       background: var(--sb-hover);
       color: var(--text);
@@ -315,7 +329,7 @@
       background: var(--sb-hover);
     }
 
-    .av {
+    .avatar {
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -357,20 +371,21 @@
       letter-spacing: .5px;
     }
 
-    .u-out {
+    .u-logout {
       color: #4b5563;
       font-size: 15px;
       transition: color .15s, opacity .15s;
     }
 
-    .user-row:hover .u-out {
+    .user-row:hover .u-logout {
       color: var(--red);
     }
 
-    .sidebar.col .u-out {
+    .sidebar.col .u-logout {
       opacity: 0;
     }
 
+    /* â”€â”€ MAIN â”€â”€ */
     .main {
       margin-left: var(--sb-w);
       flex: 1;
@@ -441,6 +456,7 @@
       padding: 24px 28px;
     }
 
+    /* â”€â”€ BUTTONS â”€â”€ */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -466,6 +482,7 @@
     .btn-primary:hover {
       background: var(--green-d);
       transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, .35);
     }
 
     .btn-ghost {
@@ -481,7 +498,7 @@
     }
 
     .btn-sm {
-      padding: 5px 10px;
+      padding: 6px 12px;
       font-size: 12px;
     }
 
@@ -507,21 +524,11 @@
       color: #fff;
     }
 
-    .btn-view {
-      background: var(--green-l);
-      color: var(--green-d);
-      border: 1px solid #a7f3d0;
-    }
-
-    .btn-view:hover {
-      background: var(--green);
-      color: #fff;
-    }
-
+    /* â”€â”€ PAGE HEAD â”€â”€ */
     .page-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       margin-bottom: 20px;
     }
 
@@ -538,125 +545,37 @@
       margin-top: 2px;
     }
 
-    /* stats */
-    .stat-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .ss {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-      animation: fadeUp .4s ease both;
-      transition: transform .15s;
-    }
-
-    .ss:hover {
-      transform: translateY(-2px);
-    }
-
-    .ss::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-    }
-
-    .ss-b::after {
-      background: linear-gradient(90deg, var(--blue), transparent);
-    }
-
-    .ss-g::after {
-      background: linear-gradient(90deg, var(--green), transparent);
-    }
-
-    .ss-p::after {
-      background: linear-gradient(90deg, var(--purple), transparent);
-    }
-
-    .ss-a::after {
-      background: linear-gradient(90deg, var(--amber), transparent);
-    }
-
-    .ss-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+    .head-actions {
       display: flex;
+      gap: 8px;
       align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      margin-bottom: 10px;
     }
 
-    .si-b {
-      background: var(--blue-l);
-      color: var(--blue);
-    }
-
-    .si-g {
-      background: var(--green-l);
-      color: var(--green);
-    }
-
-    .si-p {
-      background: var(--purple-l);
-      color: var(--purple);
-    }
-
-    .si-a {
-      background: var(--amber-l);
-      color: var(--amber);
-    }
-
-    .ss-val {
-      font-family: 'Syne', sans-serif;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -.5px;
-      margin-bottom: 2px;
-    }
-
-    .ss-lbl {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* filter */
+    /* â”€â”€ FILTER BAR â”€â”€ */
     .filter-bar {
       display: flex;
       gap: 10px;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
-    .srch-wrap {
+    .search-wrap {
       position: relative;
       flex: 1;
-      min-width: 200px;
+      min-width: 220px;
     }
 
-    .srch-wrap i {
+    .search-wrap i {
       position: absolute;
       left: 12px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
       font-size: 15px;
-      pointer-events: none;
     }
 
-    .srch {
+    .search-input {
       width: 100%;
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -666,15 +585,15 @@
       font-size: 13.5px;
       color: var(--text);
       outline: none;
-      transition: border-color .2s;
+      transition: border-color .2s, box-shadow .2s;
     }
 
-    .srch:focus {
+    .search-input:focus {
       border-color: var(--green);
       box-shadow: 0 0 0 3px rgba(16, 185, 129, .1);
     }
 
-    .fsel {
+    .filter-select {
       background: var(--card);
       border: 1.5px solid var(--border);
       border-radius: var(--r-sm);
@@ -684,23 +603,90 @@
       color: var(--text);
       outline: none;
       cursor: pointer;
+      transition: border-color .2s;
     }
 
-    /* table */
+    .filter-select:focus {
+      border-color: var(--green);
+    }
+
+    /* â”€â”€ STAT STRIP â”€â”€ */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .ss-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      animation: fadeUp .4s ease both;
+    }
+
+    .ss-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .ss-i-green {
+      background: var(--green-l);
+      color: var(--green);
+    }
+
+    .ss-i-blue {
+      background: var(--blue-l);
+      color: var(--blue);
+    }
+
+    .ss-i-amber {
+      background: var(--amber-l);
+      color: var(--amber);
+    }
+
+    .ss-i-red {
+      background: var(--red-l);
+      color: var(--red);
+    }
+
+    .ss-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .ss-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* â”€â”€ TABLE PANEL â”€â”€ */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--r);
       box-shadow: var(--shadow);
       overflow: hidden;
-      animation: fadeUp .4s .15s ease both;
+      animation: fadeUp .4s .2s ease both;
     }
 
     .panel-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 15px 20px;
+      padding: 14px 20px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -720,7 +706,7 @@
     }
 
     thead th {
-      padding: 10px 16px;
+      padding: 11px 16px;
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: .8px;
@@ -746,27 +732,130 @@
     }
 
     td {
-      padding: 12px 16px;
+      padding: 13px 16px;
       font-size: 13.5px;
       vertical-align: middle;
     }
 
-    /* client avatar */
-    .cl-av {
+    .td-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .td-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .td-price {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .td-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* stock badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .b-green {
+      background: var(--green-l);
+      color: var(--green-d);
+    }
+
+    .b-amber {
+      background: var(--amber-l);
+      color: #b45309;
+    }
+
+    .b-red {
+      background: var(--red-l);
+      color: var(--red);
+    }
+
+    /* product thumbnail */
+    .prod-thumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .thumb-icon {
       width: 36px;
       height: 36px;
-      border-radius: 50%;
+      border-radius: 8px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: 12px;
-      color: #fff;
+      font-size: 17px;
+      color: var(--muted);
       flex-shrink: 0;
     }
 
-    /* modal */
+    /* pagination */
+    .pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pager-info {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pager-btns {
+      display: flex;
+      gap: 4px;
+    }
+
+    .pg-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--muted);
+      transition: all .15s;
+    }
+
+    .pg-btn:hover,
+    .pg-btn.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .pg-btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    /* â”€â”€ MODAL â”€â”€ */
     .overlay {
       position: fixed;
       inset: 0;
@@ -776,7 +865,6 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      backdrop-filter: blur(2px);
     }
 
     .overlay.open {
@@ -787,23 +875,9 @@
       background: var(--card);
       border-radius: var(--r);
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       box-shadow: var(--shadow-md);
-      animation: modalIn .22s ease;
-      max-height: 92vh;
-      /* overflow-y: auto; */
-    }
-
-    @keyframes modalIn {
-      from {
-        opacity: 0;
-        transform: scale(.96) translateY(-8px);
-      }
-
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      animation: modalIn .25s ease;
     }
 
     .modal-head {
@@ -812,10 +886,6 @@
       align-items: center;
       padding: 18px 22px;
       border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      background: var(--card);
-      z-index: 2;
     }
 
     .modal-head h3 {
@@ -835,7 +905,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 16px;
       transition: all .15s;
     }
 
@@ -848,11 +918,11 @@
       padding: 22px;
     }
 
-    .mf {
-      margin-bottom: 15px;
+    .mfield {
+      margin-bottom: 16px;
     }
 
-    .mf label {
+    .mfield label {
       display: block;
       font-size: 11px;
       font-weight: 600;
@@ -862,9 +932,9 @@
       margin-bottom: 6px;
     }
 
-    .mf input,
-    .mf select,
-    .mf textarea {
+    .mfield input,
+    .mfield select,
+    .mfield textarea {
       width: 100%;
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -874,13 +944,13 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 14px;
       outline: none;
-      transition: border-color .2s;
+      transition: border-color .2s, box-shadow .2s;
       resize: vertical;
     }
 
-    .mf input:focus,
-    .mf select:focus,
-    .mf textarea:focus {
+    .mfield input:focus,
+    .mfield select:focus,
+    .mfield textarea:focus {
       border-color: var(--green);
       box-shadow: 0 0 0 3px rgba(16, 185, 129, .1);
     }
@@ -900,114 +970,19 @@
       background: var(--subtle);
     }
 
-    /* profile modal */
-    .profile-modal {
-      max-width: 540px;
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(.95) translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
-    .profile-header {
-      padding: 24px 22px;
-      background: linear-gradient(135deg, var(--sb-bg), #1f2937);
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .profile-av {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 20px;
-      color: #fff;
-      flex-shrink: 0;
-    }
-
-    .profile-info {
-      flex: 1;
-    }
-
-    .profile-name {
-      font-family: 'Syne', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      color: #f9fafb;
-    }
-
-    .profile-sub {
-      font-size: 13px;
-      color: #9ca3af;
-      margin-top: 2px;
-    }
-
-    .profile-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .pstat {
-      padding: 16px;
-      text-align: center;
-      border-right: 1px solid var(--border);
-    }
-
-    .pstat:last-child {
-      border-right: none;
-    }
-
-    .pstat-val {
-      font-family: 'Syne', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .pstat-lbl {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .profile-detail-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 18px 22px;
-    }
-
-    .pd {
-      background: var(--subtle);
-      border-radius: var(--r-sm);
-      padding: 10px 12px;
-    }
-
-    .pd-lbl {
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .6px;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
-    .pd-val {
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-
-    .recent-sales-head {
-      padding: 0 22px 8px;
-      font-family: 'Syne', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    /* confirm */
+    /* delete confirm */
     .confirm-overlay {
       position: fixed;
       inset: 0;
@@ -1023,44 +998,44 @@
       display: flex;
     }
 
-    .cbox {
+    .confirm-box {
       background: var(--card);
       border-radius: var(--r);
-      max-width: 360px;
       width: 100%;
+      max-width: 380px;
       box-shadow: var(--shadow-md);
       padding: 28px;
       text-align: center;
       animation: modalIn .2s ease;
     }
 
-    .cbox-icon {
-      width: 54px;
-      height: 54px;
+    .confirm-icon {
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: var(--red-l);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 26px;
       color: var(--red);
-      margin: 0 auto 14px;
+      margin: 0 auto 16px;
     }
 
-    .cbox h3 {
+    .confirm-box h3 {
       font-family: 'Syne', sans-serif;
       font-size: 17px;
       font-weight: 700;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
-    .cbox p {
-      font-size: 13px;
+    .confirm-box p {
+      font-size: 13.5px;
       color: var(--muted);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
-    .cbox-btns {
+    .confirm-btns {
       display: flex;
       gap: 10px;
       justify-content: center;
@@ -1069,7 +1044,7 @@
     @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(14px);
       }
 
       to {
@@ -1104,8 +1079,20 @@
         margin-left: 0 !important;
       }
 
+      .content {
+        padding: 16px;
+      }
+
       .topbar {
         padding: 0 16px;
+      }
+
+      .topbar h1 {
+        font-size: 18px;
+      }
+
+      .topbar p {
+        display: none;
       }
 
       .hamburger {
@@ -1147,6 +1134,19 @@
         align-items: flex-start;
         gap: 12px;
       }
+
+      .page-head .btn,
+      .page-head .head-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .head-actions {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
     }
 
     .hamburger {
@@ -1167,6 +1167,8 @@
 </head>
 
 <body>
+
+  <!-- â•â• SIDEBAR â•â• -->
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
       <div class="logo-mark">SB</div>
@@ -1178,40 +1180,41 @@
     </div>
     <nav class="sb-nav">
       <div class="nav-lbl">Overview</div>
-      <a class="nav-a" href="admin-dashboard.html" data-tip="Dashboard"><i class="bi bi-grid-1x2-fill"></i><span
+      <a class="nav-a" href="admin-dashboard.php" data-tip="Dashboard"><i class="bi bi-grid-1x2-fill"></i><span
           class="lbl">Dashboard</span></a>
       <div class="nav-lbl">Management</div>
-      <a class="nav-a" href="products.html" data-tip="Products"><i class="bi bi-box-seam-fill"></i><span
-          class="lbl">Products</span></a>
-      <a class="nav-a" href="services.html" data-tip="Services"><i class="bi bi-wrench-adjustable-circle-fill"></i><span
+      <a class="nav-a active" href="products.php" data-tip="Products"><i class="bi bi-box-seam-fill"></i><span
+          class="lbl">Products</span><span class="nbadge">12</span></a>
+      <a class="nav-a" href="services.php" data-tip="Services"><i class="bi bi-wrench-adjustable-circle-fill"></i><span
           class="lbl">Services</span></a>
-      <a class="nav-a" href="users.html" data-tip="Users"><i class="bi bi-people-fill"></i><span
+      <a class="nav-a" href="users.php" data-tip="Users"><i class="bi bi-people-fill"></i><span
           class="lbl">Users</span></a>
-      <a class="nav-a active" href="clients.html" data-tip="Clients"><i class="bi bi-person-lines-fill"></i><span
+      <a class="nav-a" href="clients.php" data-tip="Clients"><i class="bi bi-person-lines-fill"></i><span
           class="lbl">Clients</span></a>
       <div class="nav-lbl">Finance</div>
-      <a class="nav-a" href="sales.html" data-tip="Sales"><i class="bi bi-cart-fill"></i><span
+      <a class="nav-a" href="sales.php" data-tip="Sales"><i class="bi bi-cart-fill"></i><span
           class="lbl">Sales</span></a>
-      <a class="nav-a" href="expenses.html" data-tip="Expenses"><i class="bi bi-wallet2"></i><span
+      <a class="nav-a" href="expenses.php" data-tip="Expenses"><i class="bi bi-wallet2"></i><span
           class="lbl">Expenses</span></a>
-      <a class="nav-a" href="profit-loss.html" data-tip="Profit & Loss"><i class="bi bi-graph-up-arrow"></i><span
-          class="lbl">Profit & Loss</span></a>
+      <a class="nav-a" href="profit-loss.php" data-tip="Profit &amp; Loss"><i class="bi bi-graph-up-arrow"></i><span
+          class="lbl">Profit &amp; Loss</span></a>
       <div class="nav-lbl">Reports</div>
-      <a class="nav-a" href="reports.html" data-tip="Reports"><i class="bi bi-file-earmark-bar-graph-fill"></i><span
+      <a class="nav-a" href="reports.php" data-tip="Reports"><i class="bi bi-file-earmark-bar-graph-fill"></i><span
           class="lbl">Reports</span></a>
     </nav>
     <div class="sb-footer">
-      <a href="index.html" class="user-row">
-        <div class="av">SK</div>
+      <a href="logout.php" class="user-row">
+        <div class="avatar">SK</div>
         <div class="user-inf">
           <div class="u-name">Shalom K.</div>
           <div class="u-role">Admin</div>
         </div>
-        <i class="bi bi-box-arrow-right u-out"></i>
+        <i class="bi bi-box-arrow-right u-logout"></i>
       </a>
     </div>
   </aside>
 
+  <!-- â•â• MAIN â•â• -->
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileMenu()"></div>
   <div class="main" id="mainWrap">
     <div class="topbar">
@@ -1220,8 +1223,8 @@
           <i class="bi bi-list"></i>
         </div>
         <div>
-          <h1>Clients</h1>
-          <p>Manage your customer database</p>
+          <h1>Products</h1>
+          <p>Manage your inventory and pricing</p>
         </div>
       </div>
       <div class="top-right">
@@ -1243,150 +1246,172 @@
             </div>
           </div>
         </div>
-        <a href="settings.html" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
+        <a href="settings.php" class="icon-btn" title="Settings"><i class="bi bi-gear"></i></a>
         <div class="icon-btn" onclick="toggleTheme()" title="Toggle Theme"><i class="bi bi-moon-stars"
             id="themeIcon"></i></div>
       </div>
     </div>
 
     <div class="content">
+
+      <!-- Page head -->
       <div class="page-head">
         <div>
-          <h2>Client Directory</h2>
-          <p>Track customers and their purchase history</p>
+          <h2>Product Inventory</h2>
+          <p><span id="headCount">0</span> products registered · Last updated today</p>
         </div>
-        <div style="display:flex;gap:8px;">
-          <button class="btn btn-ghost"><i class="bi bi-download"></i> Export</button>
-          <button class="btn btn-primary" onclick="openModal()"><i class="bi bi-person-plus-fill"></i> Add
-            Client</button>
+        <div class="head-actions">
+          <button class="btn btn-ghost"><i class="bi bi-download"></i> Export CSV</button>
+          <button class="btn btn-primary" onclick="openModal()"><i class="bi bi-plus-lg"></i> Add Product</button>
         </div>
       </div>
 
+      <!-- Stat strip -->
       <div class="stat-strip">
-        <div class="ss ss-b" style="animation-delay:.04s">
-          <div class="ss-icon si-b"><i class="bi bi-people-fill"></i></div>
-          <div class="ss-val" id="cTotal">8</div>
-          <div class="ss-lbl">Total Clients</div>
+        <div class="ss-card" style="animation-delay:.04s">
+          <div class="ss-icon ss-i-green"><i class="bi bi-box-seam-fill"></i></div>
+          <div>
+            <div class="ss-val" id="statTotalProds">0</div>
+            <div class="ss-lbl">Total Products</div>
+          </div>
         </div>
-        <div class="ss ss-g" style="animation-delay:.08s">
-          <div class="ss-icon si-g"><i class="bi bi-cart-check-fill"></i></div>
-          <div class="ss-val" id="cBought">8</div>
-          <div class="ss-lbl">Made a Purchase</div>
+        <div class="ss-card" style="animation-delay:.08s">
+          <div class="ss-icon ss-i-blue"><i class="bi bi-check-circle-fill"></i></div>
+          <div>
+            <div class="ss-val" id="statTotalStock">0</div>
+            <div class="ss-lbl">Items in Stock</div>
+          </div>
         </div>
-        <div class="ss ss-p" style="animation-delay:.12s">
-          <div class="ss-icon si-p"><i class="bi bi-cash-stack"></i></div>
-          <div class="ss-val" id="cRevenue">RWF 1.2M</div>
-          <div class="ss-lbl">Total Revenue</div>
+        <div class="ss-card" style="animation-delay:.12s">
+          <div class="ss-icon ss-i-amber"><i class="bi bi-exclamation-triangle-fill"></i></div>
+          <div>
+            <div class="ss-val" id="statLowStock">0</div>
+            <div class="ss-lbl">Low Stock</div>
+          </div>
         </div>
-        <div class="ss ss-a" style="animation-delay:.16s">
-          <div class="ss-icon si-a"><i class="bi bi-graph-up-arrow"></i></div>
-          <div class="ss-val" id="cAvg">RWF 154K</div>
-          <div class="ss-lbl">Avg. Spend / Client</div>
+        <div class="ss-card" style="animation-delay:.16s">
+          <div class="ss-icon ss-i-red"><i class="bi bi-x-circle-fill"></i></div>
+          <div>
+            <div class="ss-val" id="statOutStock">0</div>
+            <div class="ss-lbl">Out of Stock</div>
+          </div>
         </div>
       </div>
 
+      <!-- Filter bar -->
       <div class="filter-bar">
-        <div class="srch-wrap"><i class="bi bi-search"></i><input class="srch" type="text"
-            placeholder="Search clients..." oninput="filterClients()" /></div>
-        <select class="fsel" id="locFilter" onchange="filterClients()">
-          <option value="">All Locations</option>
-          <option>Karongi</option>
-          <option>Kigali</option>
-          <option>Rubavu</option>
-          <option>Musanze</option>
+        <div class="search-wrap">
+          <i class="bi bi-search"></i>
+          <input class="search-input" type="text" placeholder="Search products..." id="searchInput"
+            oninput="filterTable()" />
+        </div>
+        <select class="filter-select" onchange="filterTable()" id="stockFilter">
+          <option value="">All Stock</option>
+          <option value="ok">In Stock</option>
+          <option value="low">Low Stock</option>
+          <option value="out">Out of Stock</option>
         </select>
-        <select class="fsel" id="sortFilter" onchange="filterClients()">
-          <option value="name">Sort: Name</option>
-          <option value="spent">Sort: Total Spent</option>
-          <option value="recent">Sort: Recent</option>
+        <select class="filter-select">
+          <option>All Categories</option>
+          <option>Electronics</option>
+          <option>Accessories</option>
+          <option>Storage</option>
         </select>
       </div>
 
+      <!-- Products table -->
       <div class="panel">
         <div class="panel-head">
-          <span class="panel-title">All Clients</span>
-          <span style="font-size:12px;color:var(--muted);" id="clCount">8 clients</span>
+          <span class="panel-title">All Products</span>
+          <span style="font-size:12.5px;color:var(--muted);" id="rowCount">Showing 12 products</span>
         </div>
         <div class="tbl-wrap">
-          <table>
+          <table id="productTable">
             <thead>
               <tr>
                 <th>#</th>
-                <th>Client</th>
-                <th>Phone</th>
-                <th>Location</th>
-                <th>Total Purchases</th>
-                <th>Total Spent</th>
-                <th>Last Purchase</th>
+                <th>Product Name</th>
+                <th>Description</th>
+                <th>Unit Price</th>
+                <th>Stock Qty</th>
+                <th>Status</th>
+                <th>Created By</th>
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="clientsBody"></tbody>
+            <tbody id="tableBody">
+              <!-- JS rendered -->
+            </tbody>
           </table>
         </div>
+        <div class="pager">
+          <span class="pager-info">Showing 1â€“12 of 12 products</span>
+          <div class="pager-btns">
+            <button class="pg-btn" disabled><i class="bi bi-chevron-left"></i></button>
+            <button class="pg-btn active">1</button>
+            <button class="pg-btn">2</button>
+            <button class="pg-btn"><i class="bi bi-chevron-right"></i></button>
+          </div>
+        </div>
       </div>
+
     </div>
   </div>
 
-  <!-- Add/Edit Modal -->
-  <div class="overlay" id="clientModal">
+  <!-- â•â• ADD / EDIT MODAL â•â• -->
+  <div class="overlay" id="productModal">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="mTitle">Add New Client</h3><button class="close-btn" onclick="closeModal()"><i
-            class="bi bi-x-lg"></i></button>
+        <h3 id="modalTitle">Add New Product</h3>
+        <button class="close-btn" onclick="closeModal()"><i class="bi bi-x-lg"></i></button>
       </div>
       <div class="modal-body">
-        <div class="mrow">
-          <div class="mf"><label>First Name *</label><input type="text" id="mFirst" placeholder="Jean" /></div>
-          <div class="mf"><label>Last Name *</label><input type="text" id="mLast" placeholder="Bosco" /></div>
+        <div class="mfield">
+          <label>Product Name *</label>
+          <input type="text" id="mName" placeholder="e.g. Laptop HP 15" />
+        </div>
+        <div class="mfield">
+          <label>Description</label>
+          <textarea id="mDesc" rows="2" placeholder="Brief product description..."></textarea>
         </div>
         <div class="mrow">
-          <div class="mf"><label>Phone *</label><input type="tel" id="mPhone" placeholder="0788001001" /></div>
-          <div class="mf"><label>Email</label><input type="email" id="mEmail" placeholder="jean@email.com" /></div>
+          <div class="mfield">
+            <label>Unit Price (RWF) *</label>
+            <input type="number" id="mPrice" placeholder="0" />
+          </div>
+          <div class="mfield">
+            <label>Stock Quantity *</label>
+            <input type="number" id="mQty" placeholder="0" />
+          </div>
         </div>
-        <div class="mrow">
-          <div class="mf"><label>Location</label><input type="text" id="mLoc" placeholder="e.g. Karongi" /></div>
-          <div class="mf"><label>Type</label><select id="mType">
-              <option>Individual</option>
-              <option>Business</option>
-              <option>NGO</option>
-            </select></div>
+        <div class="mfield">
+          <label>Category</label>
+          <select id="mCat">
+            <option>Electronics</option>
+            <option>Accessories</option>
+            <option>Storage</option>
+            <option>Peripherals</option>
+            <option>Other</option>
+          </select>
         </div>
-        <div class="mf"><label>Notes</label><textarea id="mNotes" rows="2"
-            placeholder="Any additional notes..."></textarea></div>
       </div>
       <div class="modal-foot">
         <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
-        <button class="btn btn-primary" onclick="saveClient()"><i class="bi bi-check-lg"></i> <span id="mSaveTxt">Add
-            Client</span></button>
+        <button class="btn btn-primary" onclick="saveProduct()"><i class="bi bi-check-lg"></i> Save Product</button>
       </div>
     </div>
   </div>
 
-  <!-- Profile Modal -->
-  <div class="overlay" id="profileModal">
-    <div class="modal profile-modal">
-      <div class="modal-head">
-        <h3 id="profTitle">Client Profile</h3><button class="close-btn" onclick="closeProfile()"><i
-            class="bi bi-x-lg"></i></button>
-      </div>
-      <div id="profileContent"></div>
-      <div class="modal-foot">
-        <button class="btn btn-ghost" onclick="closeProfile()">Close</button>
-        <button class="btn btn-primary"><i class="bi bi-cart-plus"></i> New Sale</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Delete confirm -->
-  <div class="confirm-overlay" id="cdel">
-    <div class="cbox">
-      <div class="cbox-icon"><i class="bi bi-person-dash-fill"></i></div>
-      <h3>Remove Client?</h3>
-      <p><strong id="dName"></strong> will be removed. Their sales history will remain in the system.</p>
-      <div class="cbox-btns">
-        <button class="btn btn-ghost" onclick="document.getElementById('cdel').classList.remove('open')">Cancel</button>
-        <button class="btn btn-del" onclick="doDelete()"><i class="bi bi-trash3"></i> Remove</button>
+  <!-- â•â• DELETE CONFIRM â•â• -->
+  <div class="confirm-overlay" id="confirmModal">
+    <div class="confirm-box">
+      <div class="confirm-icon"><i class="bi bi-trash3-fill"></i></div>
+      <h3>Delete Product?</h3>
+      <p>This will permanently remove <strong id="deleteName"></strong> from your inventory. This action cannot be
+        undone.</p>
+      <div class="confirm-btns">
+        <button class="btn btn-ghost" onclick="closeConfirm()">Cancel</button>
+        <button class="btn btn-del" onclick="confirmDelete()"><i class="bi bi-trash3"></i> Delete</button>
       </div>
     </div>
   </div>
@@ -1408,112 +1433,179 @@
         if (icon) icon.className = 'bi bi-sun-fill';
       }
     });
-    const COLORS = ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b', '#ef4444', '#0ea5e9', '#ec4899', '#14b8a6'];
-    let clients = [
-      { id: 1, first: 'Jean', last: 'Bosco', phone: '0788001001', email: 'jean.bosco@gmail.com', loc: 'Karongi', type: 'Individual', purchases: 6, spent: 245000, last: '2026-02-23', notes: 'Regular customer, prefers MOMO' },
-      { id: 2, first: 'Amina', last: 'Uwera', phone: '0788002002', email: 'amina.uwera@gmail.com', loc: 'Kigali', type: 'Business', purchases: 4, spent: 320000, last: '2026-02-23', notes: 'Buys in bulk' },
-      { id: 3, first: 'Patrick', last: 'Nkurunziza', phone: '0788003003', email: 'patrick.nk@gmail.com', loc: 'Karongi', type: 'Individual', purchases: 3, spent: 190000, last: '2026-02-22', notes: '' },
-      { id: 4, first: 'Grace', last: 'Mutoni', phone: '0788004004', email: 'grace.mutoni@gmail.com', loc: 'Rubavu', type: 'Individual', purchases: 5, spent: 87000, last: '2026-02-22', notes: '' },
-      { id: 5, first: 'Eric', last: 'Habimana', phone: '0788005005', email: 'eric.hab@gmail.com', loc: 'Musanze', type: 'Business', purchases: 2, spent: 115000, last: '2026-02-21', notes: 'Payment sometimes delayed' },
-      { id: 6, first: 'Diane', last: 'Uwase', phone: '0788006006', email: 'diane.uwase@gmail.com', loc: 'Karongi', type: 'Individual', purchases: 8, spent: 56000, last: '2026-02-21', notes: '' },
-      { id: 7, first: 'Peter', last: 'Mugisha', phone: '0788007007', email: 'peter.mug@gmail.com', loc: 'Kigali', type: 'NGO', purchases: 3, spent: 142000, last: '2026-02-20', notes: 'NGO procurement officer' },
-      { id: 8, first: 'Clara', last: 'Ingabire', phone: '0788008008', email: 'clara.ing@gmail.com', loc: 'Karongi', type: 'Individual', purchases: 11, spent: 73000, last: '2026-02-20', notes: 'Most frequent buyer' },
-    ];
-    let editId = null, deleteId = null;
-    const ini = c => (c.first[0] + (c.last[0] || '')).toUpperCase();
-    const fmtRWF = n => 'RWF ' + Number(n).toLocaleString();
-    const color = i => COLORS[i % COLORS.length];
+    /* â”€â”€ Data â”€â”€ */
+    let products = [];
+    let deleteId = null, editId = null;
+    let categories = ['Electronics', 'Accessories', 'Storage', 'Peripherals', 'Other'];
 
-    function renderClients(d) {
-      const body = document.getElementById('clientsBody');
-      if (!d.length) { body.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:36px;color:var(--muted);"><i class="bi bi-people" style="font-size:30px;display:block;margin-bottom:8px;"></i>No clients found.</td></tr>`; return; }
-      body.innerHTML = d.map((c, i) => `<tr>
-      <td style="color:var(--muted);font-size:12px;">${String(i + 1).padStart(2, '0')}</td>
-      <td><div style="display:flex;align-items:center;gap:10px;">
-        <div class="cl-av" style="background:${color(c.id - 1)};">${ini(c)}</div>
-        <div><div style="font-weight:600;font-size:13.5px;">${c.first} ${c.last}</div>
-        <div style="font-size:11.5px;color:var(--muted);">${c.email || 'â€”'}</div></div>
-      </div></td>
-      <td style="font-size:13px;">${c.phone}</td>
-      <td><span style="display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--muted);"><i class="bi bi-geo-alt"></i>${c.loc}</span></td>
-      <td style="font-family:'Syne',sans-serif;font-weight:700;text-align:center;">${c.purchases}</td>
-      <td style="font-weight:700;color:var(--green);">${fmtRWF(c.spent)}</td>
-      <td style="font-size:12.5px;color:var(--muted);">${c.last}</td>
-      <td><div style="display:flex;gap:5px;">
-        <button class="btn btn-sm btn-view" onclick="viewProfile(${c.id})"><i class="bi bi-eye"></i></button>
-        <button class="btn btn-sm btn-edit" onclick="openEdit(${c.id})"><i class="bi bi-pencil"></i></button>
-        <button class="btn btn-sm btn-del" onclick="openDel(${c.id})"><i class="bi bi-trash3"></i></button>
-      </div></td>
-    </tr>`).join('');
-      document.getElementById('clCount').textContent = `${d.length} client${d.length !== 1 ? 's' : ''}`;
+    const icons = { Electronics: 'bi-laptop', Accessories: 'bi-headphones', Storage: 'bi-device-hdd', Peripherals: 'bi-mouse' };
+
+    function loadProducts() {
+      fetch('../backend/api.php/products')
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            products = data.products.map(p => ({
+              id: p.product_id,
+              name: p.product_name,
+              desc: p.description || '--',
+              price: parseFloat(p.unit_price),
+              qty: parseInt(p.stock_quantity),
+              cat: p.category || 'Other',
+              by: p.created_by_name || 'System'
+            }));
+            filterTable();
+          }
+        });
     }
 
-    function filterClients() {
-      const q = document.querySelector('.srch').value.toLowerCase();
-      const lf = document.getElementById('locFilter').value;
-      const sf = document.getElementById('sortFilter').value;
-      let d = clients.filter(c => `${c.first} ${c.last} ${c.phone} ${c.email}`.toLowerCase().includes(q) && (!lf || c.loc === lf));
-      if (sf === 'spent') d.sort((a, b) => b.spent - a.spent);
-      else if (sf === 'recent') d.sort((a, b) => b.last.localeCompare(a.last));
-      else d.sort((a, b) => a.first.localeCompare(b.first));
-      renderClients(d);
+    function stockStatus(qty) {
+      if (qty === 0) return '<span class="badge b-red"><i class="bi bi-x-circle-fill"></i> Out of Stock</span>';
+      if (qty <= 3) return '<span class="badge b-amber"><i class="bi bi-exclamation-triangle-fill"></i> Low Stock</span>';
+      return '<span class="badge b-green"><i class="bi bi-check-circle-fill"></i> In Stock</span>';
     }
 
-    function viewProfile(id) {
-      const c = clients.find(x => x.id === id);
-      document.getElementById('profTitle').textContent = `${c.first} ${c.last}`;
-      document.getElementById('profileContent').innerHTML = `
-      <div class="profile-header">
-        <div class="profile-av" style="background:${color(c.id - 1)};">${ini(c)}</div>
-        <div class="profile-info">
-          <div class="profile-name">${c.first} ${c.last}</div>
-          <div class="profile-sub">${c.phone} Â· ${c.email || 'No email'}</div>
-          <div style="margin-top:6px;font-size:12px;color:#9ca3af;"><i class="bi bi-geo-alt" style="margin-right:4px;"></i>${c.loc} Â· ${c.type}</div>
-        </div>
-      </div>
-      <div class="profile-stats">
-        <div class="pstat"><div class="pstat-val" style="color:var(--blue);">${c.purchases}</div><div class="pstat-lbl">Purchases</div></div>
-        <div class="pstat"><div class="pstat-val" style="color:var(--green);">${fmtRWF(c.spent)}</div><div class="pstat-lbl">Total Spent</div></div>
-        <div class="pstat"><div class="pstat-val" style="color:var(--amber);">${fmtRWF(Math.round(c.spent / c.purchases))}</div><div class="pstat-lbl">Avg. Order</div></div>
-      </div>
-      <div class="profile-detail-grid">
-        <div class="pd"><div class="pd-lbl">Last Purchase</div><div class="pd-val">${c.last}</div></div>
-        <div class="pd"><div class="pd-lbl">Client Type</div><div class="pd-val">${c.type}</div></div>
-        <div class="pd" style="grid-column:1/-1;"><div class="pd-lbl">Notes</div><div class="pd-val" style="font-weight:400;color:var(--muted);">${c.notes || 'No notes recorded.'}</div></div>
-      </div>`;
-      document.getElementById('profileModal').classList.add('open');
+    function renderTable(data) {
+      const tbody = document.getElementById('tableBody');
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--muted);">
+          <i class="bi bi-inbox" style="font-size:32px;display:block;margin-bottom:8px;"></i>No products found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = data.map((p, i) => `
+        <tr>
+          <td style="color:var(--muted);font-size:12px;">${String(i + 1).padStart(2, '0')}</td>
+          <td>
+            <div class="prod-thumb">
+              <div class="thumb-icon"><i class="bi ${icons[p.cat] || 'bi-box-seam'}"></i></div>
+              <div>
+                <div class="td-name">${p.name}</div>
+                <div style="font-size:11px;color:var(--muted);">${p.cat}</div>
+              </div>
+            </div>
+          </td>
+          <td class="td-desc">${p.desc}</td>
+          <td class="td-price">RWF ${p.price.toLocaleString()}</td>
+          <td style="font-family:'Syne',sans-serif;font-weight:700;">${p.qty}</td>
+          <td>${stockStatus(p.qty)}</td>
+          <td style="font-size:12.5px;color:var(--muted);">${p.by}</td>
+          <td>
+            <div class="td-actions">
+              <button class="btn btn-sm btn-edit" onclick="editProduct(${p.id})"><i class="bi bi-pencil"></i> Edit</button>
+              <button class="btn btn-sm btn-del" onclick="openConfirm(${p.id},'${p.name}')"><i class="bi bi-trash3"></i></button>
+            </div>
+          </td>
+        </tr>`).join('');
+      document.getElementById('rowCount').textContent = `Showing ${data.length} product${data.length !== 1 ? 's' : ''}`;
+      
+      // Update stats based on full products array
+      document.getElementById('headCount').textContent = products.length;
+      document.getElementById('statTotalProds').textContent = products.length;
+      document.getElementById('statTotalStock').textContent = products.reduce((acc, p) => acc + p.qty, 0);
+      document.getElementById('statLowStock').textContent = products.filter(p => p.qty > 0 && p.qty <= 3).length;
+      document.getElementById('statOutStock').textContent = products.filter(p => p.qty === 0).length;
     }
-    function closeProfile() { document.getElementById('profileModal').classList.remove('open'); }
 
-    function openModal() { editId = null; document.getElementById('mTitle').textContent = 'Add New Client'; document.getElementById('mSaveTxt').textContent = 'Add Client';['mFirst', 'mLast', 'mPhone', 'mEmail', 'mLoc', 'mNotes'].forEach(i => document.getElementById(i).value = ''); document.getElementById('mType').value = 'Individual'; document.getElementById('clientModal').classList.add('open'); }
-    function openEdit(id) { editId = id; const c = clients.find(x => x.id === id); document.getElementById('mTitle').textContent = 'Edit Client'; document.getElementById('mSaveTxt').textContent = 'Save Changes'; document.getElementById('mFirst').value = c.first; document.getElementById('mLast').value = c.last; document.getElementById('mPhone').value = c.phone; document.getElementById('mEmail').value = c.email; document.getElementById('mLoc').value = c.loc; document.getElementById('mType').value = c.type; document.getElementById('mNotes').value = c.notes; document.getElementById('clientModal').classList.add('open'); }
-    function closeModal() { document.getElementById('clientModal').classList.remove('open'); editId = null; }
-    function saveClient() {
-      const first = document.getElementById('mFirst').value.trim(), last = document.getElementById('mLast').value.trim(), phone = document.getElementById('mPhone').value.trim();
-      if (!first || !last || !phone) { alert('Fill required fields.'); return; }
-      const data = { first, last, phone, email: document.getElementById('mEmail').value, loc: document.getElementById('mLoc').value, type: document.getElementById('mType').value, notes: document.getElementById('mNotes').value };
-      if (editId) { Object.assign(clients.find(x => x.id === editId), data); }
-      else { clients.push({ id: Date.now(), ...data, purchases: 0, spent: 0, last: 'â€”' }); }
-      closeModal(); filterClients();
+    function filterTable() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const sf = document.getElementById('stockFilter').value;
+      let filtered = products.filter(p => {
+        const match = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+        const stockOk = !sf || (sf === 'ok' && p.qty > 3) || (sf === 'low' && p.qty > 0 && p.qty <= 3) || (sf === 'out' && p.qty === 0);
+        return match && stockOk;
+      });
+      renderTable(filtered);
     }
-    function openDel(id) { deleteId = id; const c = clients.find(x => x.id === id); document.getElementById('dName').textContent = `${c.first} ${c.last}`; document.getElementById('cdel').classList.add('open'); }
-    function doDelete() { clients = clients.filter(x => x.id !== deleteId); document.getElementById('cdel').classList.remove('open'); deleteId = null; filterClients(); }
+
+    /* â”€â”€ Modal â”€â”€ */
+    function openModal(id = null) {
+      editId = id;
+      document.getElementById('modalTitle').textContent = id ? 'Edit Product' : 'Add New Product';
+      if (id) {
+        const p = products.find(x => x.id === id);
+        document.getElementById('mName').value = p.name;
+        document.getElementById('mDesc').value = p.desc;
+        document.getElementById('mPrice').value = p.price;
+        document.getElementById('mQty').value = p.qty;
+        document.getElementById('mCat').value = p.cat;
+      } else {
+        ['mName', 'mDesc', 'mPrice', 'mQty'].forEach(id => document.getElementById(id).value = '');
+      }
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('productModal').classList.remove('open'); editId = null; }
+
+    function saveProduct() {
+      const name = document.getElementById('mName').value.trim();
+      const price = document.getElementById('mPrice').value;
+      const qty = document.getElementById('mQty').value;
+      const desc = document.getElementById('mDesc').value;
+      const cat = document.getElementById('mCat').value;
+
+      if (!name || !price) { showNotification('Error', 'Please fill in required fields.', 'error'); return; }
+
+      const formData = new FormData();
+      if (editId) formData.append('product_id', editId);
+      formData.append('product_name', name);
+      formData.append('description', desc);
+      formData.append('unit_price', price);
+      formData.append('stock_quantity', qty);
+      formData.append('category', cat);
+
+      const method = editId ? 'POST' : 'POST'; // Assuming POST handles both if ID is present or use separate logic if API requires PUT
+      
+      fetch('../backend/api.php/products' + (editId ? `?id=${editId}` : ''), {
+        method: 'POST', // Adjust based on product_actions.php logic
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          showNotification('Success', data.message, 'success');
+          closeModal();
+          loadProducts();
+        } else {
+          showNotification('Error', data.message, 'error');
+        }
+      });
+    }
+
+    /* â”€â”€ Delete â”€â”€ */
+    function openConfirm(id, name) {
+      deleteId = id;
+      document.getElementById('deleteName').textContent = name;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+    function closeConfirm() { document.getElementById('confirmModal').classList.remove('open'); deleteId = null; }
+    function confirmDelete() {
+      fetch(`../backend/api.php/products?id=${deleteId}`, { method: 'DELETE' })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            showNotification('Success', 'Product deleted', 'success');
+            closeConfirm();
+            loadProducts();
+          } else {
+            showNotification('Error', data.message, 'error');
+          }
+        });
+    }
+
+    function editProduct(id) { openModal(id); }
+
+    /* â”€â”€ Sidebar â”€â”€ */
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('col');
+      document.body.classList.toggle('col-mode');
+      localStorage.setItem('sb_col', document.getElementById('sidebar').classList.contains('col') ? '1' : '0');
+    }
 
     function toggleMobileMenu() {
       const sb = document.getElementById('sidebar');
       const backdrop = document.getElementById('sbBackdrop');
       sb.classList.toggle('mob-open');
       backdrop.classList.toggle('show');
-    }
-
-    /* â”€â”€ Theme â”€â”€ */
-    function toggleTheme() {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const newTheme = isDark ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme_pref', newTheme);
-      const icon = document.getElementById('themeIcon');
-      if (icon) icon.className = isDark ? 'bi bi-moon-stars' : 'bi bi-sun-fill';
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -1529,10 +1621,14 @@
         document.getElementById('sidebar').classList.add('col');
         document.body.classList.add('col-mode');
       }
-      filterClients();
+      loadProducts();
     });
+
+    // close modal on overlay click
+    document.getElementById('productModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+    document.getElementById('confirmModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeConfirm(); });
   </script>
-  <script src="js/notifications.js"></script>
+  <script src="../js/notifications.js"></script>
 </body>
 
 </html>
